@@ -58,8 +58,12 @@ Let the existing claim be *E* and a new claim with another value be *N*.
 
 Retention is `importance · confidence · e^(−λ·h)`, with *h* the hours since last use and λ = 0.001. Only episodes
 already consolidated are eligible. Never eligible: protected memories, conflicted memories (they need review) and
-memories inside the grace period. If a plan would archive more than `max_archive_fraction` of active memories,
-the excess is dropped, lowest priority first, and the report says so.
+memories inside the grace period. Low-value archival is capped at `max_archive_fraction` of active memories per
+cycle; the rest waits and the report says so. Merged duplicates and expired memories do not count towards the cap,
+because their content survives elsewhere or was given an end date.
+
+When a claim is revised, an episode that says nothing except the old value is archived as superseded. Its
+experience stays in the log and stays attached to the claim as `historical` evidence.
 
 ## Validation
 

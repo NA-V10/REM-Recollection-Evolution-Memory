@@ -1,0 +1,29 @@
+# Workspace tooling only. Installable packages live in packages/* and apps/api.
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["apps/dashboard"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "S", "RUF", "SIM"]
+ignore = ["B008", "S101", "RUF012", "SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "ASYNC"]
+"scripts/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["packages/engine/src", "packages/sdk/src", "packages/integrations/src", "apps/api/src"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*", "asyncpg.*", "opentelemetry.*", "langgraph.*", "agents.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
