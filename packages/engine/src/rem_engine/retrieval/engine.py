@@ -349,8 +349,8 @@ def _lift(ranked: list[Scored]) -> list[Scored]:
 def _collapse(ranked: list[Scored]) -> list[Scored]:
     """Drop an episode when a fact or procedure derived from all of its evidence already ranks above it.
 
-    Only knowledge about one subject may stand in for its evidence. Free text may summarise several things, and a
-    summary loses detail.
+    Only knowledge about one subject may stand in for its evidence. Free text may summarise several things,
+    and a summary loses detail.
     """
     covered: set[uuid.UUID] = set()
     kept = []
