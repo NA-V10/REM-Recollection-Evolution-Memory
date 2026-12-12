@@ -54,6 +54,9 @@ Let the existing claim be *E* and a new claim with another value be *N*.
 | *N* is newer and seen in ≥ `supersede_sessions` independent sessions | *E* is revised |
 | Otherwise | *E* loses confidence and is marked conflicted; *N* is stored as provisional; a `contradicts` link is added |
 
+A conflict closes in favour of *E* when an explicit update, or `supersede_sessions` independent sessions, confirm *E*
+after *N* was last seen.
+
 A model can read one experience as stating two values. Neither is older then, so the explicit update wins, or both
 are kept and marked conflicted. An experience that supports *E* keeps supporting it when *N* cites it too.
 
@@ -75,7 +78,8 @@ memories inside the grace period. Low-value archival is capped at `max_archive_f
 cycle; the rest waits and the report says so. Merged duplicates and expired memories do not count towards the cap,
 because their content survives elsewhere or was given an end date.
 
-When a claim is revised, an episode that says nothing except the old value is archived as superseded. Its
+When a claim is revised, or a rival claim loses a conflict, an episode that says nothing except the discarded value
+is archived as superseded. Its
 experience stays in the log and stays attached to the claim as `historical` evidence.
 
 ## Validation

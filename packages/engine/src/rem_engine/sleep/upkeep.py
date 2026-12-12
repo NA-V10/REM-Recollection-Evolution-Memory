@@ -135,22 +135,24 @@ async def _supporting_experiences(ctx: CycleContext, memory_ids: list[uuid.UUID]
 
 
 async def _retire_outdated_episodes(ctx: CycleContext) -> None:
-    """Archive episodes that say nothing except a value this cycle replaced."""
+    """Archive episodes that say nothing except a value that this cycle replaced or that lost a conflict."""
     for belief in ctx.beliefs.values():
         original = belief.original
-        if (
-            original is None
-            or belief.superseded_by is not None
-            or belief.change is not ChangeType.RECONSOLIDATED
-            or original.claim_value in (None, belief.claim_value)
-            or belief.type is not MemoryType.SEMANTIC
-        ):
+        if original is None or belief.type is not MemoryType.SEMANTIC or not original.claim_value:
             continue
-        outdated = [r.experience_id for r in belief.refs(EvidenceStance.HISTORICAL)]
+        if belief.superseded_by is not None:
+            kept, stance = ctx.beliefs[belief.superseded_by], EvidenceStance.SUPPORTS
+        elif belief.change is ChangeType.RECONSOLIDATED:
+            kept, stance = belief, EvidenceStance.HISTORICAL
+        else:
+            continue
+        if kept.claim_value == original.claim_value:
+            continue
+        outdated = [r.experience_id for r in belief.refs(stance)]
         for episodes in (await ctx.episodes_for(outdated)).values():
             for m in episodes:
-                if len(sentences(m.content)) == 1 and (original.claim_value or "") in m.content.lower():
-                    reason = f"States a value replaced in memory {belief.id}"
+                if len(sentences(m.content)) == 1 and original.claim_value in m.content.lower():
+                    reason = f"States a value replaced in memory {kept.id}"
                     _archive(ctx, m, ArchiveKind.SUPERSEDED, reason)
 
 

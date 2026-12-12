@@ -160,9 +160,9 @@ class Belief:
         else:
             fields = ("content", "claim_value", "confidence", "state", "conflicted", "is_hypothesis")
             values = {f: getattr(self, f) for f in fields if getattr(self, f) != getattr(self.original, f)}
+            if self.observed_at != self.original.observed_at:
+                values["observed_at"] = self.observed_at  # recall prefers what was confirmed recently
             if values:
-                if self.observed_at != self.original.observed_at:
-                    values["observed_at"] = self.observed_at
                 plan.revisions.append(
                     ReviseOp(
                         memory_id=self.id,

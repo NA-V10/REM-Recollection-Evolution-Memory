@@ -364,6 +364,23 @@ async def test_a_rival_citing_the_same_experience_does_not_remove_support(lab):
     assert {m.claim_value for m in await lab.memories(MemoryType.SEMANTIC)} == {"30s", "20s"}
 
 
+async def test_an_explicit_update_back_to_the_original_settles_the_conflict(lab):
+    # The same session names again, as when a script runs twice: no new independent sessions.
+    for run in range(2):
+        for session, text in (
+            ("mon", "The region of staging is a1."),
+            ("tue", "The region of staging is now b2."),
+        ):
+            await lab.experience(text, session, idempotency_key=f"{run}-{session}")
+            await lab.request()
+            await lab.worker.run_once()
+    (memory,) = await lab.memories(MemoryType.SEMANTIC)
+    assert memory.claim_value == "b2" and not memory.conflicted
+    newest = max(m.observed_at for m in await lab.memories(MemoryType.EPISODIC))
+    assert memory.observed_at == newest
+    assert "b2" in (await lab.recall("Which region is staging in?")).items[0].memory.content
+
+
 async def test_repeating_a_known_memory_adds_evidence(lab):
     text = "Linting the monorepo takes nine minutes."
     lesson = {"kind": "semantic", "statement": text, "is_hypothesis": False, "evidence": ["e1"]}

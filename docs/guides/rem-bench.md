@@ -72,7 +72,8 @@ already understand, and scores leave little room above them. A model should matt
 read, but this benchmark does not test that.
 
 A sleep cycle took about 8 seconds and cost about $0.0009, at $0.10 per million input tokens and $0.50 per million
-output tokens. These are single runs of a model whose answers vary.
+output tokens. These are single runs of a model whose answers vary. They were made
+just before a later change to how conflicts close, which left the rule-based `rem` scores unchanged.
 
 ### What the first runs with a model exposed
 

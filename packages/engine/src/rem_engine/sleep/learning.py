@@ -437,7 +437,7 @@ def _settle(ctx: CycleContext, conflict: Conflict) -> str:
     primary = active[0]
     if same is primary:
         _support(primary, lesson, refs)
-        return "upheld" if _uphold(ctx, primary, active[1:]) else "reinforced"
+        return "upheld" if _uphold(ctx, primary, active[1:], lesson, refs) else "reinforced"
 
     latest = max(r.occurred_at for r in refs)
     # At the same moment neither value is older: one experience can be read as stating both.
@@ -501,16 +501,24 @@ def _rewrite(ctx: CycleContext, belief: Belief, lesson: Lesson, refs: list[Evide
     )
 
 
-def _uphold(ctx: CycleContext, primary: Belief, rivals: list[Belief]) -> bool:
-    """Close a conflict when enough sessions confirmed the original after the rival last appeared."""
+def _uphold(
+    ctx: CycleContext, primary: Belief, rivals: list[Belief], lesson: Lesson, refs: list[EvidenceRef]
+) -> bool:
+    """Close a conflict when an explicit update or enough sessions confirmed the original after the rival."""
+    latest = max(r.occurred_at for r in refs)
     needed = ctx.config.reconsolidation.supersede_sessions
-    beaten = [b for b in rivals if len(primary.sessions(SUPPORTS, after=b.observed_at)) >= needed]
+    beaten = [
+        b
+        for b in rivals
+        if (lesson.is_update and latest > b.observed_at)
+        or len(primary.sessions(SUPPORTS, after=b.observed_at)) >= needed
+    ]
     for rival in beaten:
         rival.superseded_by = primary.id
     if beaten and len(beaten) == len(rivals) and primary.conflicted:
         primary.conflicted = False
         primary.note(
-            ChangeType.RECONSOLIDATED, "Conflict resolved: later sessions confirmed the original value"
+            ChangeType.RECONSOLIDATED, "Conflict resolved: later evidence confirmed the original value"
         )
         return True
     return False
