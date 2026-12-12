@@ -73,14 +73,21 @@ Python: see the [SDK and integrations guide](docs/guides/sdk.md).
 | Associate | Links related memories |
 | Validate, commit | Checks the whole plan, then applies it in one transaction |
 
-A crash, a cancelled cycle or bad model output leaves memory unchanged. Protected memories never change without
-your approval. See the [sleep engine design](docs/architecture/sleep-engine.md).
+A crash or a cancelled cycle leaves memory unchanged, and invalid model output never reaches it. Sleep never changes a
+protected memory without your approval. See the [sleep engine design](docs/architecture/sleep-engine.md).
 
 ## Does it help?
 
-REM Bench compares agents on the same synthetic scenarios. These are 10 held-out seeds with no LLM involved:
+REM Bench compares agents on the same synthetic scenarios. These are 10 held-out seeds,
+except where stated, with no LLM involved:
 
-@@RESULTS@@
+| Task success | Raw memory | Raw memory, REM's retrieval | REM | REM − raw memory |
+|---|---|---|---|---|
+| 12 sessions | 73.3 % | 76.3 % | **82.8 %** | +9.5 points [5.5, 13.3] |
+| 30 sessions (5 seeds) | 79.3 % | 81.7 % | **92.9 %** | +13.6 points [8.9, 16.6] |
+
+Brackets are 95 % intervals. Almost all of the gain is on facts that changed over time. Procedures barely improve, and
+REM uses about 25 % more context per question.
 
 Read these with care. The benchmark is synthetic and written by the same people as REM. In it, **turning off any
 single mechanism** (reconsolidation, maturation, forgetting or association) **hardly changes task success**, so it
@@ -97,7 +104,10 @@ embeddings before you store data: vectors from different models cannot be compar
 ## Status
 
 Version 0.1, not yet used in production. Not tested so far: a real LLM or embedding provider, more than one machine,
-and large stores. The LLM path is tested against a scripted server.
+and trace export. The LLM path is tested against a scripted server.
+
+REM is not fast with large memories yet: median recall took 61 ms with 1,000 memories and 475 ms with 10,000 on a
+laptop, and sleep slows down in the same way.
 
 ## Documentation
 
