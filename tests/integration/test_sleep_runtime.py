@@ -298,6 +298,44 @@ async def test_llm_lessons_are_grounded(lab):
     assert prompt.count("</events>") == 1  # recorded text cannot close the data block
 
 
+async def test_llm_lessons_that_restate_outcomes_are_dropped(lab):
+    await lab.attempt("schema migration", "alter in place", False, "s1")
+    await lab.attempt("schema migration", "expand and contract", True, "s1")
+    await lab.experience("The migration window is Sunday night", "s1")
+    both, window = ["e1", "e2"], ["e3"]
+    restated = [
+        "For this schema migration, “expand and contract” succeeded; “alter in place” failed.",
+        "For the schema migration task, “expand and contract” succeeded.",
+    ]
+    new = [
+        ("Use expand and contract for a schema migration only after a backup.", both),
+        ("Alter in place failed for the schema migration because it locked the table.", both),
+        ("Schema migration work is done on Sunday night.", window),
+    ]
+    lessons = [(text, both) for text in restated] + new
+    answer = [
+        {"kind": "semantic", "statement": text, "is_hypothesis": False, "evidence": evidence}
+        for text, evidence in lessons
+    ]
+    # The same lesson, given as a single fact instead of a statement.
+    answer.append({**answer[1], "subject": "schema migration", "value": "expand and contract"})
+    reflector, _ = llm([{"what_happened": "x", "lessons": answer}])
+    await run_with(lab, reflector)
+    assert {m.content for m in await lab.memories(MemoryType.SEMANTIC)} == {text for text, _ in new}
+    assert len(await lab.memories(MemoryType.PROCEDURAL)) == 1
+
+
+async def test_repeating_a_known_memory_adds_evidence(lab):
+    text = "Linting the monorepo takes nine minutes."
+    lesson = {"kind": "semantic", "statement": text, "is_hypothesis": False, "evidence": ["e1"]}
+    reflector, requests = llm([{"what_happened": "x", "lessons": [lesson]}])
+    for session in ("s1", "s2"):
+        await lab.experience(f"Lint finished after nine minutes in {session}", session)
+        await run_with(lab, reflector)
+    (memory,) = await lab.memories(MemoryType.SEMANTIC)
+    assert memory.state == "developing" and text in requests[1]["messages"][1]["content"]
+
+
 async def test_invalid_llm_output_is_repaired_once_then_falls_back(lab):
     await lab.experience(FACT)
     reflector, requests = llm(["not json", "still not json"])

@@ -60,6 +60,10 @@ Outcomes of the same task are grouped by approach. Newer sessions count more: ea
 the next one, so an approach that stopped working is dropped after a few failures instead of being outvoted by
 its history.
 
+A model may also write such a summary as a lesson of its own. The prompt asks it not to, and consolidation drops any
+lesson that cites only recorded outcomes and uses no word beyond their tasks, approaches and ordinary reporting words.
+A lesson with any other word, such as a condition or a reason, is kept. The stage reports the number dropped.
+
 ## Forgetting policy
 
 Retention is `importance · confidence · e^(−λ·h)`, with *h* the hours since last use and λ = 0.001. Only episodes

@@ -181,6 +181,11 @@ Rules:
 - Do not generalise from one event beyond what it shows.
 - Keep exact values, names, numbers and commands.
 - Use kind "preference" only for what the user explicitly asked for or prefers.
+- Events with a task, an approach and an outcome are already summarised for you: which approaches worked and \
+which failed. Do not write a lesson that only repeats this. Do write one that adds something, such as a \
+condition, an order of steps or a reason.
+- If a known memory already states a lesson, repeat its content word for word, so that the new events count \
+as more evidence for it. Never reword a known memory.
 - Return few, useful lessons. An empty list is a valid answer.
 Answer with JSON that matches the schema."""
 

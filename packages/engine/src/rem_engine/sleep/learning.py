@@ -15,7 +15,7 @@ from rem_engine.core.enums import ChangeType, EvidenceStance, MemoryState, Memor
 from rem_engine.core.errors import ProviderError
 from rem_engine.core.models import Experience, Memory
 from rem_engine.memory.service import NewLink
-from rem_engine.memory.text import extract_entities, is_near_duplicate
+from rem_engine.memory.text import extract_entities, is_near_duplicate, words
 from rem_engine.sleep.belief import Belief
 from rem_engine.sleep.context import Conflict, CycleContext, TaskPattern
 from rem_engine.sleep.plan import EvidenceRef, ProposalOp
@@ -25,6 +25,14 @@ _DERIVED = [MemoryType.SEMANTIC, MemoryType.PROCEDURAL]
 _RECENT_SESSIONS = 5
 _RECENCY_DISCOUNT = 0.6
 _BACKFILL_LIMIT = 500
+# Words a sentence needs to report outcomes. Words that add meaning, such as "before", "only" or "not", are
+# missing on purpose.
+_OUTCOME_WORDS = frozenset(
+    """a an and are as at avoid avoided be been but by did do does during fail failed fails failing failure
+    for from had has have in is it its of on or succeed succeeded succeeds success successful successfully
+    that the these this to tried trying use used using was were which while with work worked working works
+    approach approaches attempt attempts method methods option options task tasks user agent""".split()
+)
 
 SUPPORTS, CONTRADICTS, HISTORICAL = (
     EvidenceStance.SUPPORTS,
@@ -178,6 +186,9 @@ async def consolidate(ctx: CycleContext) -> dict[str, Any]:
     )
     for pattern in ctx.patterns:
         _learn_procedure(ctx, pattern)
+    useful = [x for x in lessons if not _restates_outcomes(ctx, x)]
+    restated = len(lessons) - len(useful)
+    lessons, claims = useful, [x for x in useful if x.subject and x.value]
     for key in sorted({x.subject for x in claims if x.subject}):
         _learn_claims(ctx, key, [x for x in claims if x.subject == key])
     await _learn_statements(ctx, [x for x in lessons if not (x.subject and x.value)])
@@ -187,7 +198,29 @@ async def consolidate(ctx: CycleContext) -> dict[str, Any]:
         "new_procedural": sum(b.type is MemoryType.PROCEDURAL for b in created),
         "reinforced": sum(bool(b.original and b.new_evidence) for b in ctx.beliefs.values()),
         "conflicts_queued": len(ctx.conflicts),
+        "restated_outcomes_dropped": restated,
     }
+
+
+def _restates_outcomes(ctx: CycleContext, lesson: Lesson) -> bool:
+    """Whether a lesson only says what a learned procedure already says.
+
+    It must cite nothing but recorded outcomes, and use no word beyond their tasks, their approaches and
+    ordinary reporting words. Anything else may be new information and is kept.
+    """
+    if lesson.kind == "preference":
+        return False
+    cited = set(lesson.evidence)
+    known: set[str] = set()
+    for pattern in ctx.patterns:
+        if not ctx.active_beliefs(_task_key(pattern.task)):
+            continue
+        groups = [*pattern.successes.values(), *pattern.failures.values()]
+        outcomes = {r.experience_id for refs in groups for r in refs}
+        if cited & outcomes:
+            cited -= outcomes
+            known.update(w for text in (pattern.task, *pattern.approaches()) for w in words(text))
+    return not cited and known.union(_OUTCOME_WORDS).issuperset(words(lesson.statement))
 
 
 def _task_key(task: str) -> str:
