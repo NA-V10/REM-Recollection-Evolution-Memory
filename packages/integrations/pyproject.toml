@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rem-integrations"
+version = "0.1.0"
+description = "REM adapters for agent frameworks"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["rem-sdk"]
+
+[project.optional-dependencies]
+langgraph = ["langgraph>=0.2"]
+openai-agents = ["openai-agents>=0.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rem_integrations"]

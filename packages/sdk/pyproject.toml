@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rem-sdk"
+version = "0.1.0"
+description = "Python client for REM, the sleep engine for AI agents"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["httpx>=0.27", "pydantic>=2.7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rem"]
