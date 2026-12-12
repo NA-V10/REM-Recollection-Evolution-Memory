@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rem-api"
+version = "0.1.0"
+description = "REST API of REM, the sleep engine for AI agents"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["rem-engine", "fastapi>=0.121", "uvicorn[standard]>=0.30", "redis>=5"]
+
+[project.scripts]
+rem-api = "rem_api.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rem_api"]

@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     embedding_api_key: SecretStr | None = None
     embedding_model: str | None = None
 
+    api_host: str = "127.0.0.1"
+    api_port: int = 8000
     rate_limit_per_minute: int = Field(600, ge=0, description="0 disables rate limiting")
     max_request_bytes: int = Field(5_000_000, ge=1)
 

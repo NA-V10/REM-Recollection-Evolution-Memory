@@ -1,14 +1,15 @@
 import uuid
 
 import pytest
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+
 from rem_engine.core.enums import ChangeType, EventType, EvidenceStance, MemoryType, RelationType
 from rem_engine.core.errors import NotFoundError, ProtectedMemoryError, ValidationFailedError
 from rem_engine.core.models import AuditLog, ChangeProposal, MemoryRelationship, MemoryVersion
 from rem_engine.governance.proposals import decide_proposal
 from rem_engine.memory.service import MemoryService, NewLink, NewMemory
 from rem_engine.retrieval.engine import RecallFilters
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
 
 
 async def add(lab, content, type_=MemoryType.SEMANTIC, **fields):

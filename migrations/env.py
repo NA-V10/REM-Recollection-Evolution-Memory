@@ -3,10 +3,11 @@
 import asyncio
 
 from alembic import context
-from rem_engine.core.config import Settings
-from rem_engine.core.models import Base
 from sqlalchemy import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
+
+from rem_engine.core.config import Settings
+from rem_engine.core.models import Base
 
 
 def _url() -> str:

@@ -2,6 +2,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 
 import pytest
+
 from rem_engine.core.config import ConsolidationPolicy, MaturationPolicy, SleepPolicy
 from rem_engine.core.enums import EvidenceStance, MemoryType, SleepTrigger
 from rem_engine.sleep.belief import Belief, confidence

@@ -5,6 +5,8 @@ import json
 
 import httpx
 import pytest
+from sqlalchemy import func, select, update
+
 from rem_engine.core.enums import JobType, MemoryType, SleepTrigger
 from rem_engine.core.errors import ConflictError, LeaseLostError, ProviderError
 from rem_engine.core.models import ConsolidationJob, Experience, Memory, SleepCycle, SleepStageRun
@@ -13,7 +15,6 @@ from rem_engine.memory.service import MemoryService
 from rem_engine.sleep import jobs
 from rem_engine.sleep.reflection import LLMReflector, ReflectionResult, RuleReflector
 from rem_engine.sleep.worker import Worker
-from sqlalchemy import func, select, update
 
 FACT = "The region of staging is eu-west-1."
 

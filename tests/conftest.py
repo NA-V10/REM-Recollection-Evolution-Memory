@@ -16,6 +16,9 @@ import asyncpg
 import pytest
 from alembic import command
 from alembic.config import Config
+from sqlalchemy import delete, select
+from sqlalchemy.engine import make_url
+
 from rem_engine.core.clock import ManualClock
 from rem_engine.core.config import AgentConfig, Settings
 from rem_engine.core.db import SessionFactory, create_engine, create_session_factory
@@ -27,8 +30,6 @@ from rem_engine.memory.providers import HashingEmbedder
 from rem_engine.retrieval.engine import RecallResult, RetrievalEngine
 from rem_engine.sleep import jobs
 from rem_engine.sleep.worker import Worker
-from sqlalchemy import delete, select
-from sqlalchemy.engine import make_url
 
 ROOT = Path(__file__).parent.parent
 URL = os.environ.get("REM_TEST_DATABASE_URL", "postgresql+asyncpg://rem:rem@127.0.0.1:55432/rem_test")

@@ -8,6 +8,9 @@ extend-exclude = ["apps/dashboard"]
 select = ["E", "F", "I", "UP", "B", "ASYNC", "S", "RUF", "SIM"]
 ignore = ["B008", "S101", "RUF012", "SIM905"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["rem", "rem_api", "rem_engine", "rem_integrations"]
+
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "ASYNC"]
 "scripts/**" = ["S"]
