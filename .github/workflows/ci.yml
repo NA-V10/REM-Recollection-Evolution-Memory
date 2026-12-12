@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_USER: rem, POSTGRES_PASSWORD: rem }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U rem" --health-interval 3s --health-retries 20
+    env:
+      REM_TEST_DATABASE_URL: postgresql+asyncpg://rem:rem@127.0.0.1:5432/rem_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -e packages/engine -e packages/sdk -e packages/integrations -e apps/api -r requirements-dev.txt
+      - run: ruff check . && ruff format --check . && mypy
+      - run: pytest
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: apps/dashboard }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/dashboard/package-lock.json }
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm run build
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "REM_API_KEY=$(openssl rand -hex 24)" > .env
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> .env
+      - run: docker compose up -d --build --wait
+      - run: pip install ./packages/sdk && REM_API_KEY=$(grep REM_API_KEY .env | cut -d= -f2) python examples/quickstart.py
+      - if: failure()
+        run: docker compose logs

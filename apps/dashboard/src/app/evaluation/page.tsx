@@ -15,6 +15,7 @@ import { count, dateTime, duration, percent, words } from "@/lib/format";
 import type { Evaluation, Page } from "@/lib/types";
 
 const isActive = (e: Evaluation) => e.status === "pending" || e.status === "running";
+const points = (v: number) => (v * 100).toFixed(1);
 const whole = (v: number) => count(Math.round(v));
 
 const PLOTS: { metric: string; title: string; hint: string; format: (v: number) => string; max?: number }[] = [
@@ -151,17 +152,25 @@ function Results({ evaluation }: { evaluation: Evaluation }) {
     return result ? [{ name, result }] : [];
   });
   const categories = [...new Set(rows.flatMap((r) => Object.keys(r.result.success_by_category)))];
-  const gain = summary.versus_raw.rem?.task_success;
+  // The control shows how much of REM's result comes from better retrieval rather than from sleep.
+  const comparisons = [
+    { label: "REM minus raw memory", gain: summary.versus_raw.rem?.task_success },
+    { label: "Raw memory with REM's retrieval, minus raw memory", gain: summary.versus_raw.raw_hybrid?.task_success },
+  ].flatMap(({ label, gain }) => (gain ? [{ label, gain }] : []));
   return (
     <Card
       title={evaluation.name}
       description={`${summary.dataset}, ${config.seeds.length} seeds, ${config.sessions} sessions, top-k ${config.top_k}, ${config.token_budget}-token budget. Points are means; lines are 95 % bootstrap intervals over seeds.`}
     >
-      {gain && (
-        <p className="mb-4">
-          REM minus raw memory, task success: <strong>{(gain.mean * 100).toFixed(1)} points</strong> (95 % interval{" "}
-          {(gain.ci_low * 100).toFixed(1)} to {(gain.ci_high * 100).toFixed(1)}).
-        </p>
+      {comparisons.length > 0 && (
+        <ul className="mb-4">
+          {comparisons.map(({ label, gain }) => (
+            <li key={label}>
+              {label}: <strong>{points(gain.mean)} points</strong> of task success (95 % interval{" "}
+              {points(gain.ci_low)} to {points(gain.ci_high)}).
+            </li>
+          ))}
+        </ul>
       )}
       <div className="grid gap-x-8 gap-y-6 xl:grid-cols-2">
         {PLOTS.map((p) => (

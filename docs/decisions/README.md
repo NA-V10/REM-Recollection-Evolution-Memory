@@ -36,3 +36,9 @@ install them without the engine.
 
 ### 0008: Redis is optional
 **Decision.** Redis only shares rate-limit counters between API replicas. Without it, limits are per process.
+
+### 0009: The dashboard holds the API key on its server
+**Decision.** The browser calls a same-origin proxy that adds the key. The proxy accepts only configured host names
+and same-site requests.
+**Cost.** The dashboard has no user accounts: whoever can open it acts with its key. It is published on localhost
+only, and needs an authenticating proxy in front of it anywhere else.

@@ -54,6 +54,12 @@ Let the existing claim be *E* and a new claim with another value be *N*.
 | *N* is newer and seen in ≥ `supersede_sessions` independent sessions | *E* is revised |
 | Otherwise | *E* loses confidence and is marked conflicted; *N* is stored as provisional; a `contradicts` link is added |
 
+## Procedures
+
+Outcomes of the same task are grouped by approach. Newer sessions count more: each older session weighs 0.6 times
+the next one, so an approach that stopped working is dropped after a few failures instead of being outvoted by
+its history.
+
 ## Forgetting policy
 
 Retention is `importance · confidence · e^(−λ·h)`, with *h* the hours since last use and λ = 0.001. Only episodes

@@ -54,9 +54,14 @@ and the final score multiplies it by bounded priors:
 
 `score = r · (1 − α_rec + α_rec·recency) · (1 − α_imp + α_imp·importance) · (1 − α_conf + α_conf·confidence)`
 
-Multiplying keeps a recent but irrelevant memory from outranking a relevant one. After scoring, MMR reranking
-removes near-repeats, and *evidence collapsing* drops an episode when knowledge derived from it is already in
-the result. Every weight is per-agent configuration, and any request can override the strategy.
+Multiplying keeps a recent but irrelevant memory from outranking a relevant one. Then:
+
+1. *Lifting* ranks derived knowledge at least as high as the episodes behind it. A summary is longer than each
+   episode, so length normalisation would otherwise bury it. Conflicted memories and hypotheses are not lifted.
+2. *Evidence collapsing* drops an episode when knowledge derived from all of its evidence already ranks above it.
+3. MMR reranking removes near-repeats.
+
+Memories flagged as possible prompt injection are left out unless the request sets `include_suspicious`. Every weight is per-agent configuration, and any request can override the strategy.
 
 ## Security model
 

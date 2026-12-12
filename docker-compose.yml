@@ -1,0 +1,101 @@
+# REM for local use. Every port is bound to this machine only.
+# Copy .env.example to .env and set the two required values first.
+name: rem
+
+x-engine: &engine
+  image: rem-engine:local
+  build:
+    context: .
+    dockerfile: docker/python.Dockerfile
+  environment: &engine-environment
+    REM_DATABASE_URL: postgresql+asyncpg://rem:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/rem
+    REM_REDIS_URL: redis://redis:6379/0
+    REM_LLM_BASE_URL: ${REM_LLM_BASE_URL:-}
+    REM_LLM_API_KEY: ${REM_LLM_API_KEY:-}
+    REM_LLM_MODEL: ${REM_LLM_MODEL:-}
+    REM_LLM_INPUT_COST_PER_MTOK: ${REM_LLM_INPUT_COST_PER_MTOK:-}
+    REM_LLM_OUTPUT_COST_PER_MTOK: ${REM_LLM_OUTPUT_COST_PER_MTOK:-}
+    REM_EMBEDDING_BASE_URL: ${REM_EMBEDDING_BASE_URL:-}
+    REM_EMBEDDING_API_KEY: ${REM_EMBEDDING_API_KEY:-}
+    REM_EMBEDDING_MODEL: ${REM_EMBEDDING_MODEL:-}
+    REM_OTLP_ENDPOINT: ${REM_OTLP_ENDPOINT:-}
+    OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+    REM_LOG_LEVEL: ${REM_LOG_LEVEL:-INFO}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: rem
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: rem
+    ports: ["127.0.0.1:${POSTGRES_PORT:-55432}:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      # TCP, because the socket answers before the first start has finished.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "rem", "-d", "rem"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  redis: # only rate-limit counters, so nothing is kept
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:${REDIS_PORT:-56379}:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *engine
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    <<: *engine
+    environment:
+      <<: *engine-environment
+      REM_API_HOST: 0.0.0.0
+      REM_BOOTSTRAP_API_KEY: ${REM_API_KEY:?Set REM_API_KEY in .env}
+      REM_RATE_LIMIT_PER_MINUTE: ${REM_RATE_LIMIT_PER_MINUTE:-}
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  worker:
+    <<: *engine
+    command: ["rem-worker"]
+    stop_grace_period: 60s
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  dashboard:
+    image: rem-dashboard:local
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    environment:
+      REM_API_URL: http://api:8000
+      REM_API_KEY: ${REM_API_KEY:?Set REM_API_KEY in .env}
+      REM_DASHBOARD_HOSTS: ${REM_DASHBOARD_HOSTS:-localhost:${DASHBOARD_PORT:-3000},127.0.0.1:${DASHBOARD_PORT:-3000}}
+    ports: ["127.0.0.1:${DASHBOARD_PORT:-3000}:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
