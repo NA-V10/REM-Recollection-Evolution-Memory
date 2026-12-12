@@ -16,7 +16,13 @@ from rem_engine.core.clock import Clock
 from rem_engine.core.config import Settings
 from rem_engine.core.db import SessionFactory
 from rem_engine.core.enums import CycleStatus, MemoryState, MemoryType, ProposalStatus
-from rem_engine.core.errors import ConflictError, CycleCancelledError, RemError, ValidationFailedError
+from rem_engine.core.errors import (
+    ConflictError,
+    CycleCancelledError,
+    NotFoundError,
+    RemError,
+    ValidationFailedError,
+)
 from rem_engine.core.models import (
     Agent,
     ChangeProposal,
@@ -29,7 +35,7 @@ from rem_engine.core.models import (
 from rem_engine.core.telemetry import STAGE_SECONDS, tracer
 from rem_engine.memory.agents import get_config
 from rem_engine.memory.providers import Embedder, build_llm
-from rem_engine.memory.service import MemoryService
+from rem_engine.memory.service import Creation, MemoryService
 from rem_engine.retrieval.engine import RetrievalEngine
 from rem_engine.sleep import jobs, learning, upkeep
 from rem_engine.sleep.context import CycleContext
@@ -191,21 +197,20 @@ class SleepEngine:
         """Apply the plan. A memory someone else changed meanwhile is skipped and reported."""
         plan, counts = ctx.plan, Counter[str]()
         service = MemoryService(db, self.clock, ctx.agent, f"sleep:{ctx.cycle_id}", ctx.cycle_id)
-        for create in plan.creates:
-            await service.create(
-                create.memory,
-                memory_id=create.memory_id,
-                embedding=plan.vectors.get(create.memory_id),
-                embedding_model=self.embedder.name,
-                reason=create.reason,
-                evidence=create.evidence,
-            )
-            counts["created"] += 1
+        creations = [
+            Creation(c.memory, c.reason, plan.vectors.get(c.memory_id), c.evidence, c.memory_id)
+            for c in plan.creates
+        ]
+        await service.create_many(creations, self.embedder.name)
+        counts["created"] = len(creations)
 
         skipped: set[uuid.UUID] = set()
         changes: list[ReviseOp | ArchiveOp] = [*plan.revisions, *plan.archives]
-        for op in sorted(changes, key=lambda o: str(o.memory_id)):  # one lock order for all writers
-            memory = await service.get(op.memory_id, lock=True)
+        locked = await service.lock(op.memory_id for op in changes)
+        for op in changes:
+            memory = locked.get(op.memory_id)
+            if memory is None:
+                raise NotFoundError("Memory not found", memory_id=str(op.memory_id))
             try:
                 if isinstance(op, ReviseOp):
                     await service.revise(
@@ -226,9 +231,9 @@ class SleepEngine:
                 plan.warnings.append(f"Memory {op.memory_id} changed during sleep; its update was skipped")
         await db.flush()
 
-        for evidence in plan.evidence:
-            if evidence.memory_id not in skipped:
-                await service.add_evidence(evidence.memory_id, evidence.experience_ids, evidence.stance)
+        await service.add_evidence_many(
+            (e.memory_id, e.experience_ids, e.stance) for e in plan.evidence if e.memory_id not in skipped
+        )
         for start in range(0, len(plan.links), 500):
             await service.link(plan.links[start : start + 500])
         counts["linked"] = len(plan.links)

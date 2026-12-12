@@ -137,9 +137,13 @@ stack in Docker Desktop:
 
 | | 1,000 memories | 10,000 memories |
 |---|---|---|
-| Recall, median / 95th percentile | 61 / 137 ms | 475 / 808 ms |
-| Sleep cycle of 200 experiences | 11 s | 102 s |
+| Recall, median / 95th percentile | 63 / 103 ms | 89 / 178 ms |
+| Sleep cycle of 200 experiences, without a model | 2.2 s | 5.0 s |
+| Ingest, batches of 500 from one client | 305 per second | 235 per second |
 
-Ingest reached 50 experiences per second in batches of 500 from one client (1,000-memory run). One run each, so treat
-these as rough. Recall and sleep slow down as an agent's memory grows. They need work before REM suits agents with
-tens of thousands of memories.
+One run each, so treat these as rough: an earlier run gave 82 ms and 3.6 s at 10,000 memories. A model adds its own
+response time to sleep. Sizes above 10,000 memories have not been measured.
+
+Before [decision 0010](../decisions/README.md), recall took 475 / 808 ms and sleep 102 s at 10,000 memories. Agents
+with more than about 2,000 memories may now use an approximate index. On 10,000 synthetic memories, it found the best
+match for all 500 test questions, and 99.6 % or more of the matches that an exact search returns.

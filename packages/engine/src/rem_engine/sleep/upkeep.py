@@ -4,6 +4,7 @@ import math
 import re
 import uuid
 from collections import Counter
+from collections.abc import Iterable
 from typing import Any
 
 from sqlalchemy import func, select
@@ -87,20 +88,22 @@ async def _merge_duplicates(ctx: CycleContext) -> None:
     newest_first = sorted(
         episodes.values(), key=lambda m: (m.observed_at, m.created_at, str(m.id)), reverse=True
     )
+    vectors = await _stored_vectors(ctx, episodes)
+    found = await ctx.neighbours(list(vectors.values()), [MemoryType.EPISODIC], 10, exclude=list(vectors))
+    close = {
+        i: [n for n in near if n.similarity >= threshold] for i, near in zip(vectors, found, strict=True)
+    }
+    others = {
+        m.id: m
+        for m in await ctx.db.scalars(
+            select(Memory).where(Memory.id.in_({n.memory_id for near in close.values() for n in near}))
+        )
+    }
     inherited: dict[uuid.UUID, list[uuid.UUID]] = {}
     for keeper in newest_first:
         if keeper.id in ctx.plan.archived_ids():
             continue
-        vector = await ctx.db.scalar(select(Memory.embedding).where(Memory.id == keeper.id))
-        if vector is None:
-            continue
-        near = await ctx.neighbours(list(vector), [MemoryType.EPISODIC], 10, exclude=keeper.id)
-        near = [n for n in near if n.similarity >= threshold]
-        others = {
-            m.id: m
-            for m in await ctx.db.scalars(select(Memory).where(Memory.id.in_([n.memory_id for n in near])))
-        }
-        for n in near:
+        for n in close.get(keeper.id, []):
             other = others[n.memory_id]
             if (other.observed_at, other.created_at) > (keeper.observed_at, keeper.created_at):
                 continue
@@ -123,6 +126,13 @@ async def _merge_duplicates(ctx: CycleContext) -> None:
             ctx.plan.evidence.append(
                 EvidenceOp(memory_id=keeper_id, experience_ids=ids, stance=EvidenceStance.SUPPORTS)
             )
+
+
+async def _stored_vectors(ctx: CycleContext, ids: Iterable[uuid.UUID]) -> dict[uuid.UUID, list[float]]:
+    rows = await ctx.db.execute(
+        select(Memory.id, Memory.embedding).where(Memory.id.in_(list(ids)), Memory.embedding.is_not(None))
+    )
+    return {i: [float(x) for x in vector] for i, vector in rows}
 
 
 async def _supporting_experiences(ctx: CycleContext, memory_ids: list[uuid.UUID]) -> list[uuid.UUID]:
@@ -278,15 +288,14 @@ def _link_causes(ctx: CycleContext, by_experience: dict[uuid.UUID, list[Memory]]
 async def _link_similar(ctx: CycleContext) -> None:
     policy = ctx.config.association
     gone = ctx.plan.archived_ids()
-    targets = {c.memory_id: ctx.plan.vectors.get(c.memory_id) for c in ctx.plan.creates}
-    rows = await ctx.db.execute(
-        select(Memory.id, Memory.embedding).where(Memory.id.in_(set(ctx.episodes) - gone))
+    created = [c.memory_id for c in ctx.plan.creates if c.memory_id in ctx.plan.vectors]
+    targets = {i: ctx.plan.vectors[i] for i in created}
+    targets |= await _stored_vectors(ctx, set(ctx.episodes) - gone)
+    found = await ctx.neighbours(
+        list(targets.values()), _ALL, policy.max_links_per_memory, exclude=list(targets)
     )
-    targets |= {i: list(v) if v is not None else None for i, v in rows}
-    for memory_id, vector in targets.items():
-        if vector is None:
-            continue
-        for n in await ctx.neighbours(vector, _ALL, policy.max_links_per_memory, exclude=memory_id):
+    for memory_id, near in zip(targets, found, strict=True):
+        for n in near:
             if n.similarity >= policy.similarity_threshold and n.memory_id not in gone:
                 a, b = sorted((memory_id, n.memory_id), key=str)  # symmetric: store one direction
                 ctx.plan.link(

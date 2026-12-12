@@ -38,6 +38,7 @@ erDiagram
   `memory_versions`, which stores a full snapshot, the reason and the actor.
 - **Claims.** `claim_key` and `claim_value` hold the normalised form of a fact such as
   `staging.region = eu-west-1`. Two active memories with the same key and different values are a conflict.
-- **Vectors** are `vector(768)` with an HNSW cosine index. `embedding_model` is stored per row, and only vectors
-  from the current model are compared. Changing the dimension needs a migration and re-embedding.
+- **Vectors** are `vector(768)` with an HNSW cosine index, used for large agents (decision 0010). `embedding_model`
+  is stored per row, and only vectors from the current model are compared. Changing the dimension needs a migration
+  and re-embedding.
 - **Deletion.** Deleting an agent cascades to all its data. Nothing else deletes memory.

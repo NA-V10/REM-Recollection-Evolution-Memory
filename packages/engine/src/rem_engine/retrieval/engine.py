@@ -3,13 +3,14 @@
 import math
 import time
 import uuid
-from collections import Counter, defaultdict
+from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
 from pydantic import BaseModel, Field
-from sqlalchemy import Select, and_, cast, func, or_, select, text, update
+from sqlalchemy import Float, Numeric, Select, and_, cast, func, or_, select, update
 from sqlalchemy.dialects.postgresql import TSQUERY
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -21,6 +22,7 @@ from rem_engine.core.models import Entity, Memory, MemoryEntity, MemoryEvidence,
 from rem_engine.core.telemetry import RECALL_SECONDS
 from rem_engine.memory.providers import Embedder
 from rem_engine.memory.text import content_words, extract_entities
+from rem_engine.memory.vectors import TABLE_SIZE, index_pays_off, index_scan
 
 _BM25_K1 = 1.2
 _BM25_B = 0.75
@@ -67,6 +69,15 @@ class RecallResult:
     latency_ms: float
 
 
+@dataclass(frozen=True)
+class Corpus:
+    terms: list[str]
+    active: int
+    average_length: float
+    searchable: int  # memories of the requested states and types
+    table: float
+
+
 class RetrievalEngine:
     def __init__(self, db: AsyncSession, clock: Clock, embedder: Embedder, agent_id: uuid.UUID) -> None:
         self.db, self.clock, self.embedder, self.agent_id = db, clock, embedder, agent_id
@@ -85,16 +96,18 @@ class RetrievalEngine:
         found: dict[uuid.UUID, Scored] = {}
         strategy, degraded = policy.strategy, False
 
+        corpus = await self._inspect(query, filters)
         if strategy is not RetrievalStrategy.BM25:
             try:
-                await self._dense(query, policy, filters, found)
+                await self._dense(query, policy, filters, found, corpus)
             except ProviderError:
                 # Keyword search still works without the embedding provider. The caller is told.
                 strategy, degraded = RetrievalStrategy.BM25, True
         if strategy is not RetrievalStrategy.DENSE:
-            await self._bm25(query, policy, filters, found)
+            await self._bm25(policy, filters, found, corpus)
             if policy.query_expansion == "feedback" and found:
-                await self._bm25(self._expand(query, found), policy, filters, found, weight=0.5)
+                more = await self._inspect(self._expand(query, found), filters)
+                await self._bm25(policy, filters, found, more, weight=0.5)
         if strategy is RetrievalStrategy.HYBRID and policy.graph_hops and policy.graph_weight:
             await self._graph(query, policy, filters, found)
 
@@ -134,14 +147,36 @@ class RetrievalEngine:
             query = query.where(~Memory.meta.contains({"suspicious": True}))
         return query
 
+    async def _inspect(self, query: str, f: RecallFilters) -> "Corpus":
+        """Search terms of the query, and the statistics that ranking and the choice of index need."""
+        active = Memory.state != MemoryState.ARCHIVED
+        wanted = Memory.state.in_(f.states) if f.states else active
+        if f.types:
+            wanted = and_(wanted, Memory.type.in_(f.types))
+        row = (
+            await self.db.execute(
+                select(
+                    func.tsvector_to_array(func.to_tsvector("english", query)),
+                    func.count().filter(active),
+                    func.avg(Memory.token_count).filter(active),
+                    func.count().filter(wanted),
+                    TABLE_SIZE,
+                ).where(Memory.agent_id == self.agent_id)
+            )
+        ).one()
+        return Corpus(list(row[0] or []), int(row[1]), float(row[2] or 1), int(row[3]), float(row[4]))
+
     async def _dense(
-        self, query: str, policy: RetrievalPolicy, f: RecallFilters, found: dict[uuid.UUID, Scored]
+        self,
+        query: str,
+        policy: RetrievalPolicy,
+        f: RecallFilters,
+        found: dict[uuid.UUID, Scored],
+        corpus: "Corpus",
     ) -> None:
         vector = (await self.embedder.embed([query]))[0]
-        # Keep scanning the HNSW index until enough rows pass the agent filter.
-        await self.db.execute(text("SET LOCAL hnsw.iterative_scan = strict_order"))
         distance = Memory.embedding.cosine_distance(vector).label("distance")
-        rows = await self.db.execute(
+        nearest = (
             self._filtered(
                 select(Memory, distance).where(
                     Memory.embedding.is_not(None), Memory.embedding_model == self.embedder.name
@@ -151,59 +186,56 @@ class RetrievalEngine:
             .order_by(distance)
             .limit(policy.candidates)
         )
+        rows: Sequence[Any] = []
+        if index_pays_off(corpus.searchable, corpus.table, policy.candidates):
+            async with index_scan(self.db):
+                rows = (await self.db.execute(nearest)).all()
+        if len(rows) < policy.candidates:  # few rows pass the filters, so the index may have given up
+            rows = (await self.db.execute(nearest)).all()
         for memory, value in rows:
             found.setdefault(memory.id, Scored(memory)).dense = max(0.0, 1.0 - float(value))
 
     async def _bm25(
         self,
-        query: str,
         policy: RetrievalPolicy,
         f: RecallFilters,
         found: dict[uuid.UUID, Scored],
+        corpus: "Corpus",
         weight: float = 1.0,
     ) -> None:
         """Okapi BM25 over the agent's active memories, from tsvector positions."""
-        terms = list(
-            (await self.db.scalar(select(func.tsvector_to_array(func.to_tsvector("english", query))))) or []
-        )
+        terms = corpus.terms
         if not terms:
             return
-        stats = (
-            await self.db.execute(
-                select(func.count(), func.avg(Memory.token_count)).where(
-                    Memory.agent_id == self.agent_id, Memory.state != MemoryState.ARCHIVED
-                )
-            )
-        ).one()
-        total, average = int(stats[0]), float(stats[1] or 1)
         words = func.unnest(Memory.tsv).table_valued("lexeme", "positions", "weights", joins_implicitly=True)
         any_term = " | ".join("'" + t.replace("\\", "\\\\").replace("'", "''") + "'" for t in terms)
-        rows = (
-            await self.db.execute(
-                self._filtered(
-                    select(
-                        Memory.id,
-                        words.c.lexeme,
-                        func.coalesce(func.cardinality(words.c.positions), 1),
-                        Memory.token_count,
-                    ).where(Memory.tsv.op("@@")(cast(any_term, TSQUERY)), words.c.lexeme.in_(terms)),
-                    f,
-                )
-            )
-        ).all()
-        if not rows:
+        hit = self._filtered(
+            select(
+                Memory.id,
+                Memory.observed_at,
+                words.c.lexeme,
+                func.coalesce(func.cardinality(words.c.positions), 1).label("tf"),
+                Memory.token_count.label("length"),
+            ).where(Memory.tsv.op("@@")(cast(any_term, TSQUERY)), words.c.lexeme.in_(terms)),
+            f,
+        ).cte("hit")
+        term = select(hit.c.lexeme, cast(func.count(), Float).label("n")).group_by(hit.c.lexeme).cte("term")
+        idf = func.ln(1 + (func.greatest(corpus.active, term.c.n) - term.c.n + 0.5) / (term.c.n + 0.5))
+        norm = hit.c.tf + _BM25_K1 * (1 - _BM25_B + _BM25_B * hit.c.length / corpus.average_length)
+        score = func.round(cast(func.sum(idf * hit.c.tf * (_BM25_K1 + 1) / norm), Numeric), 9)
+        rows = await self.db.execute(
+            select(hit.c.id, score)
+            .join(term, term.c.lexeme == hit.c.lexeme)
+            .group_by(hit.c.id, hit.c.observed_at)
+            .order_by(score.desc(), hit.c.observed_at.desc(), hit.c.id)
+            .limit(policy.candidates)
+        )
+        best = [(i, float(value)) for i, value in rows]
+        if not best:
             return
-        frequency = Counter(lexeme for _, lexeme, _, _ in rows)
-        scores: defaultdict[uuid.UUID, float] = defaultdict(float)
-        for memory_id, lexeme, tf, length in rows:
-            n = frequency[lexeme]
-            idf = math.log(1 + (max(total, n) - n + 0.5) / (n + 0.5))
-            norm = tf + _BM25_K1 * (1 - _BM25_B + _BM25_B * length / average)
-            scores[memory_id] += idf * tf * (_BM25_K1 + 1) / norm
-        best = sorted(scores.items(), key=lambda kv: -kv[1])[: policy.candidates]
         await self._load([i for i, _ in best], found)
-        for memory_id, score in best:
-            found[memory_id].bm25 = max(found[memory_id].bm25, weight * score / best[0][1])
+        for memory_id, value in best:
+            found[memory_id].bm25 = max(found[memory_id].bm25, weight * value / best[0][1])
 
     async def _graph(
         self, query: str, policy: RetrievalPolicy, f: RecallFilters, found: dict[uuid.UUID, Scored]

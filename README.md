@@ -108,8 +108,8 @@ embeddings before you store data: vectors from different models cannot be compar
 Version 0.1, not yet used in production. One real LLM has been tested, for reflection (`gpt-6-luna`). Not tested so
 far: a real embedding provider, more than one machine, and trace export.
 
-REM is not fast with large memories yet: median recall took 61 ms with 1,000 memories and 475 ms with 10,000 on a
-laptop, and sleep slows down in the same way.
+On a laptop, median recall took 63 ms with 1,000 memories and 89 ms with 10,000. A sleep cycle of 200 experiences took
+2 and 5 seconds, plus the response time of the LLM if you use one. Larger memories have not been measured.
 
 ## Documentation
 

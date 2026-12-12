@@ -1,12 +1,12 @@
 """Shared state of one sleep cycle, and the read queries its stages need."""
 
 import uuid
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import or_, select, text
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from rem_engine.core.clock import Clock
@@ -14,6 +14,7 @@ from rem_engine.core.config import AgentConfig
 from rem_engine.core.enums import EvidenceStance, MemoryState, MemoryType
 from rem_engine.core.models import Agent, Experience, Memory, MemoryEvidence
 from rem_engine.memory.providers import Embedder
+from rem_engine.memory.vectors import TABLE_SIZE, nearest
 from rem_engine.sleep.belief import Belief
 from rem_engine.sleep.plan import EvidenceRef, SleepPlan
 from rem_engine.sleep.reflection import Lesson, ReflectionResult, Reflector
@@ -71,6 +72,8 @@ class CycleContext:
     conflicts: list[Conflict] = field(default_factory=list)
     episodes: dict[uuid.UUID, Memory] = field(default_factory=dict)
     metrics: dict[str, Any] = field(default_factory=dict)
+    _population: dict[MemoryType, int] | None = None  # active memories; only the commit changes them
+    _table_size: float = 0
 
     @property
     def now(self) -> datetime:
@@ -134,22 +137,36 @@ class CycleContext:
         return result
 
     async def neighbours(
-        self, vector: list[float], types: list[MemoryType], limit: int, exclude: uuid.UUID | None = None
-    ) -> list[Neighbour]:
-        """Nearest active memories of this agent that share the current embedding model."""
-        await self.db.execute(text("SET LOCAL hnsw.iterative_scan = strict_order"))
-        distance = Memory.embedding.cosine_distance(vector)
-        query = (
-            select(Memory.id, distance)
-            .where(
-                Memory.agent_id == self.agent.id,
-                Memory.type.in_(types),
-                Memory.state != MemoryState.ARCHIVED,
-                Memory.embedding.is_not(None),
-                Memory.embedding_model == self.embedder.name,
+        self,
+        vectors: Sequence[Sequence[float]],
+        types: list[MemoryType],
+        limit: int,
+        exclude: Sequence[uuid.UUID] = (),
+    ) -> list[list[Neighbour]]:
+        """Nearest active memories to each vector, among those that share the current embedding model.
+
+        ``exclude`` names, for each vector, a memory to leave out: usually the one it belongs to.
+        """
+        if self._population is None:
+            rows = await self.db.execute(
+                select(Memory.type, func.count())
+                .where(Memory.agent_id == self.agent.id, Memory.state != MemoryState.ARCHIVED)
+                .group_by(Memory.type)
             )
-            .order_by(distance)
-            .limit(limit + 1)
+            self._population = {type_: int(n) for type_, n in rows}
+            self._table_size = float(await self.db.scalar(select(TABLE_SIZE)) or 0)
+        found = await nearest(
+            self.db,
+            self.agent.id,
+            vectors,
+            types=types,
+            model=self.embedder.name,
+            wanted=limit + bool(exclude),
+            own=sum(self._population.get(t, 0) for t in types),
+            table=self._table_size,
         )
-        rows = (await self.db.execute(query)).all()
-        return [Neighbour(i, 1 - float(d)) for i, d in rows if i != exclude][:limit]
+        skip: Sequence[uuid.UUID | None] = exclude or [None] * len(found)
+        return [
+            [Neighbour(i, similarity) for i, similarity in near if i != own][:limit]
+            for near, own in zip(found, skip, strict=True)
+        ]

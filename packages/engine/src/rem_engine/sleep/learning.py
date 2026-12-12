@@ -83,11 +83,8 @@ async def select_experiences(ctx: CycleContext) -> dict[str, Any]:
 
 async def _overlap_with_knowledge(ctx: CycleContext, pool: Any) -> dict[uuid.UUID, float]:
     vectors = await ctx.embedder.embed([x.content for x in pool])
-    result = {}
-    for x, vector in zip(pool, vectors, strict=True):
-        near = await ctx.neighbours(vector, _DERIVED, 1)
-        result[x.id] = max(0.0, near[0].similarity) if near else 0.0
-    return result
+    found = await ctx.neighbours(vectors, _DERIVED, 1)
+    return {x.id: max(0.0, near[0].similarity) if near else 0.0 for x, near in zip(pool, found, strict=True)}
 
 
 async def _backfill_vectors(ctx: CycleContext) -> int:
@@ -168,8 +165,8 @@ async def _known_memories(ctx: CycleContext) -> list[KnownMemory]:
     if ctx.reflector.name == "rules":
         return []  # rules match claims by key and need no context
     query = " ".join(x.content[:200] for x in ctx.experiences[-20:])
-    vector = (await ctx.embedder.embed([query]))[0]
-    near = [n.memory_id for n in await ctx.neighbours(vector, _DERIVED, 20)]
+    vectors = await ctx.embedder.embed([query])
+    near = [n.memory_id for n in (await ctx.neighbours(vectors, _DERIVED, 20))[0]]
     rows = await ctx.db.scalars(select(Memory).where(Memory.id.in_(near)))
     return [KnownMemory(id=m.id, content=m.content, confidence=m.confidence) for m in rows]
 
@@ -383,9 +380,10 @@ async def _learn_statements(ctx: CycleContext, lessons: list[Lesson]) -> None:
     vectors = await ctx.embedder.embed([x.statement for x in lessons])
     fresh: list[tuple[uuid.UUID, list[float]]] = []
     threshold = ctx.config.consolidation.lesson_similarity
-    for lesson, vector in zip(lessons, vectors, strict=True):
+    stored = await ctx.neighbours(vectors, _DERIVED, 5)
+    for lesson, vector, neighbours in zip(lessons, vectors, stored, strict=True):
         refs = ctx.refs(lesson.evidence)
-        near = {n.memory_id: n.similarity for n in await ctx.neighbours(vector, _DERIVED, 5)}
+        near = {n.memory_id: n.similarity for n in neighbours}
         near |= {i: math.sumprod(vector, other) for i, other in fresh}
         await ctx.load_beliefs(ids=[i for i, s in near.items() if s >= threshold])
         match = next(

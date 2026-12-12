@@ -8,9 +8,9 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
-from rem_engine.core.enums import ChangeType, EvidenceStance
+from rem_engine.core.enums import ChangeType, EvidenceStance, RelationType
 from rem_engine.memory.service import NewLink, NewMemory
 
 
@@ -68,14 +68,15 @@ class SleepPlan(BaseModel):
     vectors: dict[uuid.UUID, list[float]] = {}
     rejected: list[str] = []
     warnings: list[str] = []
+    _linked: set[tuple[uuid.UUID, uuid.UUID, RelationType]] = PrivateAttr(default_factory=set)
 
     def archived_ids(self) -> set[uuid.UUID]:
         return {a.memory_id for a in self.archives}
 
     def link(self, op: NewLink) -> None:
-        if not any(
-            (x.source_id, x.target_id, x.type) == (op.source_id, op.target_id, op.type) for x in self.links
-        ):
+        key = (op.source_id, op.target_id, op.type)
+        if key not in self._linked:
+            self._linked.add(key)
             self.links.append(op)
 
 

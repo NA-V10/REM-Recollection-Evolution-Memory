@@ -2,7 +2,8 @@
 
     REM_API_KEY=... python benchmarks/latency.py --experiences 5000
 
-Sleep is turned off for the agent while loading. The agent is deleted afterwards.
+Sleep is turned off for the agent while loading, and uses the rules instead of a paid model. The agent is
+deleted afterwards.
 """
 
 import argparse
@@ -32,12 +33,17 @@ def main() -> None:
     url, key = os.environ.get("REM_API_URL", "http://localhost:8000"), os.environ["REM_API_KEY"]
     agent, rng = f"latency-{uuid.uuid4().hex[:8]}", random.Random(0)  # noqa: S311
     admin = httpx.Client(
-        base_url=f"{url}/api/v1", headers={"Authorization": f"Bearer {key}"}, params={"agent_id": agent}
+        base_url=f"{url}/api/v1",
+        headers={"Authorization": f"Bearer {key}"},
+        params={"agent_id": agent},
+        timeout=120,
     )
     with SyncREM(url, agent, key, timeout=120) as memory:
         memory.start_session("load")
         try:
-            admin.patch("/config", json={"sleep": {"enabled": False}}).raise_for_status()
+            admin.patch(
+                "/config", json={"sleep": {"enabled": False}, "models": {"reflector": "rules"}}
+            ).raise_for_status()
             started = time.perf_counter()
             for start in range(0, args.experiences, 500):
                 memory.record_many(

@@ -42,3 +42,13 @@ install them without the engine.
 and same-site requests.
 **Cost.** The dashboard has no user accounts: whoever can open it acts with its key. It is published on localhost
 only, and needs an authenticating proxy in front of it anywhere else.
+
+### 0010: REM chooses between exact and approximate vector search
+**Context.** PostgreSQL never used the HNSW index. It does not count the cost of unpacking stored vectors, so it took a
+full scan for cheap. Storing vectors unpacked would correct the estimate, but then every recall, which updates access
+counts, would rewrite the vector and its index entry.
+**Decision.** `memory/vectors.py` uses the index when an agent has at least 2,000 memories and owns enough of the
+table. Otherwise it scans, which is exact. If the index returns too few rows, the scan runs as well. Sleep searches in
+batches, and writes go through `MemoryService` in batches, in the same transactions as before.
+**Cost.** Results for large agents are approximate. The index works less well when many agents store identical texts
+in one table, which is one reason for the ownership rule.
