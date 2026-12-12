@@ -20,13 +20,17 @@ THINGS = [f"{a}-{b}" for a in ("billing", "search", "ledger", "gateway", "orders
 ASPECTS = ["port", "region", "owner", "database", "timeout", "version", "quota", "schedule"]
 
 
+def question(rng: random.Random) -> str:
+    return f"The {rng.choice(ASPECTS)} of {rng.choice(THINGS)}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiences", type=int, default=5000)
     parser.add_argument("--recalls", type=int, default=200)
     args = parser.parse_args()
     url, key = os.environ.get("REM_API_URL", "http://localhost:8000"), os.environ["REM_API_KEY"]
-    agent, rng = f"latency-{uuid.uuid4().hex[:8]}", random.Random(0)
+    agent, rng = f"latency-{uuid.uuid4().hex[:8]}", random.Random(0)  # noqa: S311
     admin = httpx.Client(
         base_url=f"{url}/api/v1", headers={"Authorization": f"Bearer {key}"}, params={"agent_id": agent}
     )
@@ -41,7 +45,7 @@ def main() -> None:
                         {
                             "event_type": "observation",
                             "session_id": f"s{(start + i) // 50}",
-                            "content": f"The {rng.choice(ASPECTS)} of {rng.choice(THINGS)} is {rng.randrange(10**6)}.",
+                            "content": f"{question(rng)} is {rng.randrange(10**6)}.",
                         }
                         for i in range(min(500, args.experiences - start))
                     ]
@@ -51,7 +55,7 @@ def main() -> None:
             times = []
             for _ in range(args.recalls):
                 started = time.perf_counter()
-                memory.recall(f"What is the {rng.choice(ASPECTS)} of {rng.choice(THINGS)}?")
+                memory.recall(f"What is {question(rng).lower()}?")
                 times.append((time.perf_counter() - started) * 1000)
             cuts = statistics.quantiles(times, n=100)
             print(f"recall over {args.experiences}: p50 {cuts[49]:.0f} ms, p95 {cuts[94]:.0f} ms")
