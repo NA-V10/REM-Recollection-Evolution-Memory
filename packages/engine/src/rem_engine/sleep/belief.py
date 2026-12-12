@@ -78,6 +78,11 @@ class Belief:
                     self.observed_at = max(self.observed_at, ref.occurred_at)
         return changed
 
+    def oppose(self, refs: list[EvidenceRef], stance: EvidenceStance) -> None:
+        """Attach evidence for a rival value. An experience cited for both still supports this one."""
+        supporting = {r.experience_id for r in self.refs(EvidenceStance.SUPPORTS)}
+        self.add([r for r in refs if r.experience_id not in supporting], stance)
+
     def refs(self, stance: EvidenceStance) -> list[EvidenceRef]:
         return [ref for ref, s in self.evidence.values() if s is stance]
 

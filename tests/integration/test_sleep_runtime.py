@@ -337,6 +337,33 @@ async def test_a_summary_of_several_facts_does_not_hide_them(lab):
     assert summary in found and "The timeout of ledger is 45s." in found
 
 
+@pytest.mark.parametrize("is_update", [False, True])
+async def test_one_experience_read_as_two_values(lab, is_update):
+    await lab.experience("Checkout ran with a 30s timeout, then with a 20s timeout")
+    lesson = {"kind": "semantic", "subject": "checkout timeout", "is_hypothesis": False, "evidence": ["e1"]}
+    old = {**lesson, "statement": "The checkout timeout is 30s.", "value": "30s"}
+    new = {**lesson, "statement": "The checkout timeout is 20s.", "value": "20s", "is_update": is_update}
+    reflector, _ = llm([{"what_happened": "x", "lessons": [new, old]}])
+    done = await run_with(lab, reflector)
+    assert done.status == "completed"
+    found = await lab.memories(MemoryType.SEMANTIC)
+    if is_update:
+        assert [(m.claim_value, m.conflicted) for m in found] == [("20s", False)]
+    else:
+        assert {(m.claim_value, m.conflicted) for m in found} == {("20s", True), ("30s", True)}
+
+
+async def test_a_rival_citing_the_same_experience_does_not_remove_support(lab):
+    await lab.experience("The checkout timeout is 30s", "s1")
+    await lab.experience("The checkout timeout is 20s", "s1")
+    lesson = {"kind": "semantic", "subject": "checkout timeout", "is_hypothesis": False}
+    old = {**lesson, "statement": "The checkout timeout is 30s.", "value": "30s", "evidence": ["e1"]}
+    new = {**lesson, "statement": "The checkout timeout is 20s.", "value": "20s", "evidence": ["e1", "e2"]}
+    reflector, _ = llm([{"what_happened": "x", "lessons": [old, new]}])
+    assert (await run_with(lab, reflector)).status == "completed"
+    assert {m.claim_value for m in await lab.memories(MemoryType.SEMANTIC)} == {"30s", "20s"}
+
+
 async def test_repeating_a_known_memory_adds_evidence(lab):
     text = "Linting the monorepo takes nine minutes."
     lesson = {"kind": "semantic", "statement": text, "is_hypothesis": False, "evidence": ["e1"]}

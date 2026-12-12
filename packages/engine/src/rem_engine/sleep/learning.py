@@ -336,7 +336,7 @@ def _learn_claims(ctx: CycleContext, key: str, lessons: list[Lesson]) -> None:
     """Walk one subject's observations in time order, grouping consecutive equal values."""
     dated = sorted(
         ((lesson, ctx.refs(lesson.evidence)) for lesson in lessons),
-        key=lambda pair: (max(r.occurred_at for r in pair[1]), pair[0].value or ""),
+        key=lambda pair: (max(r.occurred_at for r in pair[1]), pair[0].is_update, pair[0].value or ""),
     )
     groups: list[tuple[Lesson, list[EvidenceRef]]] = []
     for lesson, refs in dated:
@@ -440,8 +440,9 @@ def _settle(ctx: CycleContext, conflict: Conflict) -> str:
         return "upheld" if _uphold(ctx, primary, active[1:]) else "reinforced"
 
     latest = max(r.occurred_at for r in refs)
-    if latest <= primary.observed_at and not lesson.is_hypothesis:
-        primary.add(refs, HISTORICAL)
+    # At the same moment neither value is older: one experience can be read as stating both.
+    if latest < primary.observed_at and not lesson.is_hypothesis:
+        primary.oppose(refs, HISTORICAL)
         return "outdated"
     if lesson.is_hypothesis:
         # An unconfirmed report is worth keeping, but it does not weaken an observed fact.
@@ -476,7 +477,7 @@ def _settle(ctx: CycleContext, conflict: Conflict) -> str:
         _support(same, lesson, refs)
     same.conflicted = True
     _link_conflict(ctx, same, primary)
-    primary.add(refs, CONTRADICTS)
+    primary.oppose(refs, CONTRADICTS)
     if not primary.conflicted:
         primary.conflicted = True
         primary.note(ChangeType.CONFLICT_FLAGGED, f"Conflicting evidence: {lesson.statement[:200]}")

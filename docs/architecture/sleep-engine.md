@@ -54,6 +54,9 @@ Let the existing claim be *E* and a new claim with another value be *N*.
 | *N* is newer and seen in ≥ `supersede_sessions` independent sessions | *E* is revised |
 | Otherwise | *E* loses confidence and is marked conflicted; *N* is stored as provisional; a `contradicts` link is added |
 
+A model can read one experience as stating two values. Neither is older then, so the explicit update wins, or both
+are kept and marked conflicted. An experience that supports *E* keeps supporting it when *N* cites it too.
+
 ## Procedures
 
 Outcomes of the same task are grouped by approach. Newer sessions count more: each older session weighs 0.6 times
