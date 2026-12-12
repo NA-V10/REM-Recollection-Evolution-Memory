@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+.env.local
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+benchmarks/reports/local/
