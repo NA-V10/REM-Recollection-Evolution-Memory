@@ -31,7 +31,7 @@ class HashingEmbedder:
     It captures lexical overlap, not meaning. Use a real model in production.
     """
 
-    name = "rem-hashing-v1"
+    name = "rem-hashing-v2"  # change it whenever the vectors change, so that sleep re-embeds old memories
 
     async def embed(self, texts: list[str]) -> list[list[float]]:
         return [self._vector(t) for t in texts]

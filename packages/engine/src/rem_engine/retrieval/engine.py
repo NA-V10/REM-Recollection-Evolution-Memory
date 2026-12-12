@@ -347,14 +347,18 @@ def _lift(ranked: list[Scored]) -> list[Scored]:
 
 
 def _collapse(ranked: list[Scored]) -> list[Scored]:
-    """Drop an episode when knowledge derived from all of its evidence already ranks above it."""
+    """Drop an episode when a fact or procedure derived from all of its evidence already ranks above it.
+
+    Only knowledge about one subject may stand in for its evidence. Free text may summarise several things, and a
+    summary loses detail.
+    """
     covered: set[uuid.UUID] = set()
     kept = []
     for s in ranked:
         if s.memory.type is MemoryType.EPISODIC:
             if s.evidence and covered.issuperset(s.evidence):
                 continue
-        elif not (s.memory.conflicted or s.memory.is_hypothesis):
+        elif s.memory.claim_key and not (s.memory.conflicted or s.memory.is_hypothesis):
             covered.update(s.evidence)
         kept.append(s)
     return kept

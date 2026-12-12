@@ -306,6 +306,7 @@ async def test_llm_lessons_that_restate_outcomes_are_dropped(lab):
     restated = [
         "For this schema migration, “expand and contract” succeeded; “alter in place” failed.",
         "For the schema migration task, “expand and contract” succeeded.",
+        "For task 'schema migration': use 'expand and contract' (succeeded in 1 of 1 recent sessions).",
     ]
     new = [
         ("Use expand and contract for a schema migration only after a backup.", both),
@@ -323,6 +324,17 @@ async def test_llm_lessons_that_restate_outcomes_are_dropped(lab):
     await run_with(lab, reflector)
     assert {m.content for m in await lab.memories(MemoryType.SEMANTIC)} == {text for text, _ in new}
     assert len(await lab.memories(MemoryType.PROCEDURAL)) == 1
+
+
+async def test_a_summary_of_several_facts_does_not_hide_them(lab):
+    await lab.experience("The timeout of checkout is 30s.", "s1")
+    await lab.experience("The timeout of ledger is 45s.", "s1")
+    summary = "Checkout has a 30s timeout and ledger has a 45s timeout."
+    lesson = {"kind": "semantic", "statement": summary, "is_hypothesis": False, "evidence": ["e1", "e2"]}
+    reflector, _ = llm([{"what_happened": "x", "lessons": [lesson]}])
+    await run_with(lab, reflector)
+    found = [i.memory.content for i in (await lab.recall("timeout of ledger")).items]
+    assert summary in found and "The timeout of ledger is 45s." in found
 
 
 async def test_repeating_a_known_memory_adds_evidence(lab):

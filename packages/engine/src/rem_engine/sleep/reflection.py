@@ -180,6 +180,10 @@ Rules:
 - Mark anything inferred, including every explanation of why something failed, as a hypothesis.
 - Do not generalise from one event beyond what it shows.
 - Keep exact values, names, numbers and commands.
+- State one fact per lesson and fill in its subject and value. Never combine facts about different things, \
+even when they look alike: each must be correctable on its own.
+- Give a subject and a value only to facts about the world, not to outcomes of approaches.
+- Do not record questions, small talk, or that something is unknown.
 - Use kind "preference" only for what the user explicitly asked for or prefers.
 - Events with a task, an approach and an outcome are already summarised for you: which approaches worked and \
 which failed. Do not write a lesson that only repeats this. Do write one that adds something, such as a \

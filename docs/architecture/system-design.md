@@ -58,7 +58,8 @@ Multiplying keeps a recent but irrelevant memory from outranking a relevant one.
 
 1. *Lifting* ranks derived knowledge at least as high as the episodes behind it. A summary is longer than each
    episode, so length normalisation would otherwise bury it. Conflicted memories and hypotheses are not lifted.
-2. *Evidence collapsing* drops an episode when knowledge derived from all of its evidence already ranks above it.
+2. *Evidence collapsing* drops an episode when a fact or procedure derived from all of its evidence already ranks
+   above it. Free-text knowledge never hides its evidence, because it may summarise several things.
 3. MMR reranking removes near-repeats.
 
 Memories flagged as possible prompt injection are left out unless the request sets `include_suspicious`. Every weight is per-agent configuration, and any request can override the strategy.

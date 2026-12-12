@@ -54,6 +54,7 @@ _CLAIM = re.compile(
 )
 _UPDATE = re.compile(r"\b(now|changed|moved|switched|migrated|updated|no longer|instead)\b", re.I)
 _SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n+")
+_POSSESSIVE = re.compile(r"(?<=\w)['’]s\b")
 _WORD = re.compile(r"[a-z0-9]+(?:[._/-][a-z0-9]+)*")
 _ENTITY = re.compile(
     r"`([^`\n]{2,60})`"  # quoted code
@@ -74,7 +75,7 @@ class Claim:
 
 
 def words(text: str) -> list[str]:
-    return _WORD.findall(text.lower().replace("'s", "").replace("'", ""))
+    return _WORD.findall(_POSSESSIVE.sub("", text.lower()).replace("'", ""))
 
 
 def content_words(text: str) -> list[str]:

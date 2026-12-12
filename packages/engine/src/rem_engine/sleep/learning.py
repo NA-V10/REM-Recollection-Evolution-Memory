@@ -31,7 +31,8 @@ _OUTCOME_WORDS = frozenset(
     """a an and are as at avoid avoided be been but by did do does during fail failed fails failing failure
     for from had has have in is it its of on or succeed succeeded succeeds success successful successfully
     that the these this to tried trying use used using was were which while with work worked working works
-    approach approaches attempt attempts method methods option options task tasks user agent""".split()
+    approach approaches attempt attempts method methods option options task tasks user agent
+    recent session sessions""".split()
 )
 
 SUPPORTS, CONTRADICTS, HISTORICAL = (
@@ -220,7 +221,8 @@ def _restates_outcomes(ctx: CycleContext, lesson: Lesson) -> bool:
         if cited & outcomes:
             cited -= outcomes
             known.update(w for text in (pattern.task, *pattern.approaches()) for w in words(text))
-    return not cited and known.union(_OUTCOME_WORDS).issuperset(words(lesson.statement))
+    said = {w for w in words(lesson.statement) if not w.isdigit()}  # counts are part of the report
+    return not cited and said <= known | _OUTCOME_WORDS
 
 
 def _task_key(task: str) -> str:
