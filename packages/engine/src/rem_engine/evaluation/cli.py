@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import logging
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,7 @@ from rem_engine.core.config import Settings
 from rem_engine.core.db import create_engine, create_session_factory
 from rem_engine.evaluation.configurations import CONFIGURATIONS, MAIN
 from rem_engine.evaluation.scenario import generate
-from rem_engine.evaluation.service import EvaluationConfig, run_benchmark, summarize, to_csv
+from rem_engine.evaluation.service import EvaluationConfig, Results, run_benchmark, summarize, to_csv
 
 _TABLE = [
     ("task_success", "Task success"),
@@ -43,6 +44,7 @@ def main() -> None:
     run.add_argument("--sessions", type=int, default=12)
     run.add_argument("--reader", choices=["latest", "confident"], default="latest")
     run.add_argument("--use-configured-models", action="store_true")
+    run.add_argument("--jobs", type=int, default=1, help="seeds to run in parallel processes")
     run.add_argument("--output", type=Path, help="write <output>.json, <output>.csv and <output>.md")
 
     args = parser.parse_args()
@@ -66,16 +68,14 @@ async def _run(args: argparse.Namespace) -> None:
         reader=args.reader,
         use_configured_models=args.use_configured_models,
     )
-    settings = Settings()
-    engine = create_engine(settings.database_url)
-
-    async def progress(name: str, seed: int, metrics: dict[str, Any]) -> None:
-        print(f"seed {seed:>3}  {name:<24} success {metrics['task_success']:.3f}", flush=True)
-
-    try:
-        results = await run_benchmark(create_session_factory(engine), settings, config, progress)
-    finally:
-        await engine.dispose()
+    parts = [config.model_copy(update={"seeds": [seed]}) for seed in config.seeds]
+    loop = asyncio.get_running_loop()
+    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        finished = await asyncio.gather(*(loop.run_in_executor(pool, _run_part, p) for p in parts))
+    results: Results = {name: {} for name in config.configurations}
+    for part in finished:
+        for name, by_seed in part.items():
+            results[name] |= by_seed
     summary = summarize(config, results)
     report = to_markdown(config, summary)
     print("\n" + report)
@@ -88,6 +88,24 @@ async def _run(args: argparse.Namespace) -> None:
             (".md", report),
         ):
             args.output.with_suffix(suffix).write_text(text, encoding="utf-8", newline="\n")
+
+
+def _run_part(config: EvaluationConfig) -> Results:
+    """Run some seeds in a process of their own. Seeds are independent, so this changes only timings."""
+
+    async def run() -> Results:
+        settings = Settings()
+        engine = create_engine(settings.database_url)
+
+        async def progress(name: str, seed: int, metrics: dict[str, Any]) -> None:
+            print(f"seed {seed:>3}  {name:<24} success {metrics['task_success']:.3f}", flush=True)
+
+        try:
+            return await run_benchmark(create_session_factory(engine), settings, config, progress)
+        finally:
+            await engine.dispose()
+
+    return asyncio.run(run())
 
 
 def to_markdown(config: EvaluationConfig, summary: dict[str, Any]) -> str:
