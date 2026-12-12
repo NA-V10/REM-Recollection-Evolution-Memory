@@ -1,0 +1,1430 @@
+{
+ "config": {
+  "name": "REM Bench",
+  "seeds": [
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209
+  ],
+  "configurations": [
+   "raw",
+   "raw_hybrid",
+   "rem"
+  ],
+  "sessions": 12,
+  "top_k": 5,
+  "token_budget": 150,
+  "reader": "latest",
+  "use_configured_models": true
+ },
+ "summary": {
+  "dataset": "multi-session-v1",
+  "environment": {
+   "python": "3.13.16",
+   "platform": "Windows"
+  },
+  "configurations": {
+   "raw": {
+    "description": "Stores every experience; dense retrieval; never sleeps",
+    "metrics": {
+     "task_success": {
+      "mean": 0.7567,
+      "stdev": 0.0634,
+      "ci_low": 0.7217,
+      "ci_high": 0.795,
+      "n": 10
+     },
+     "retrieval_precision": {
+      "mean": 0.7031,
+      "stdev": 0.0052,
+      "ci_low": 0.7,
+      "ci_high": 0.706,
+      "n": 10
+     },
+     "retrieval_recall": {
+      "mean": 0.8778,
+      "stdev": 0.0647,
+      "ci_low": 0.8403,
+      "ci_high": 0.9167,
+      "n": 10
+     },
+     "repeated_mistake_rate": {
+      "mean": 0.0133,
+      "stdev": 0.0422,
+      "ci_low": 0.0,
+      "ci_high": 0.04,
+      "n": 10
+     },
+     "contradiction_rate": {
+      "mean": 0.1778,
+      "stdev": 0.0662,
+      "ci_low": 0.1378,
+      "ci_high": 0.2155,
+      "n": 10
+     },
+     "context_tokens": {
+      "mean": 65.5033,
+      "stdev": 2.2005,
+      "ci_low": 64.2,
+      "ci_high": 66.7617,
+      "n": 10
+     },
+     "active_memories": {
+      "mean": 139.5,
+      "stdev": 2.0683,
+      "ci_low": 138.3,
+      "ci_high": 140.7,
+      "n": 10
+     },
+     "stored_tokens": {
+      "mean": 1868.4,
+      "stdev": 21.8693,
+      "ci_low": 1854.9,
+      "ci_high": 1880.5,
+      "n": 10
+     }
+    },
+    "success_by_category": {
+     "changing": 0.6889,
+     "conflicting": 0.7778,
+     "multi": 0.6778,
+     "persistent": 1.0,
+     "procedure": 0.7125
+    },
+    "storage_growth": [
+     18.0,
+     35.7,
+     49.5,
+     61.3,
+     75.0,
+     86.9,
+     99.2,
+     108.3,
+     116.1,
+     124.0,
+     131.6,
+     139.5
+    ]
+   },
+   "raw_hybrid": {
+    "description": "Control: raw memory with REM's retrieval; never sleeps",
+    "metrics": {
+     "task_success": {
+      "mean": 0.8,
+      "stdev": 0.0724,
+      "ci_low": 0.7583,
+      "ci_high": 0.8417,
+      "n": 10
+     },
+     "retrieval_precision": {
+      "mean": 0.7056,
+      "stdev": 0.0039,
+      "ci_low": 0.7032,
+      "ci_high": 0.7077,
+      "n": 10
+     },
+     "retrieval_recall": {
+      "mean": 0.9361,
+      "stdev": 0.0575,
+      "ci_low": 0.9014,
+      "ci_high": 0.9694,
+      "n": 10
+     },
+     "repeated_mistake_rate": {
+      "mean": 0.0133,
+      "stdev": 0.0422,
+      "ci_low": 0.0,
+      "ci_high": 0.04,
+      "n": 10
+     },
+     "contradiction_rate": {
+      "mean": 0.1155,
+      "stdev": 0.0627,
+      "ci_low": 0.0778,
+      "ci_high": 0.1533,
+      "n": 10
+     },
+     "context_tokens": {
+      "mean": 64.6617,
+      "stdev": 1.8975,
+      "ci_low": 63.6133,
+      "ci_high": 65.8267,
+      "n": 10
+     },
+     "active_memories": {
+      "mean": 139.5,
+      "stdev": 2.0683,
+      "ci_low": 138.3,
+      "ci_high": 140.7,
+      "n": 10
+     },
+     "stored_tokens": {
+      "mean": 1868.4,
+      "stdev": 21.8693,
+      "ci_low": 1854.9,
+      "ci_high": 1880.5,
+      "n": 10
+     }
+    },
+    "success_by_category": {
+     "changing": 0.8445,
+     "conflicting": 0.7778,
+     "multi": 0.8111,
+     "persistent": 1.0,
+     "procedure": 0.7125
+    },
+    "storage_growth": [
+     18.0,
+     35.7,
+     49.5,
+     61.3,
+     75.0,
+     86.9,
+     99.2,
+     108.3,
+     116.1,
+     124.0,
+     131.6,
+     139.5
+    ]
+   },
+   "rem": {
+    "description": "Full REM: sleeps after every session",
+    "metrics": {
+     "task_success": {
+      "mean": 0.8483,
+      "stdev": 0.0372,
+      "ci_low": 0.8267,
+      "ci_high": 0.87,
+      "n": 10
+     },
+     "retrieval_precision": {
+      "mean": 0.3622,
+      "stdev": 0.0227,
+      "ci_low": 0.3501,
+      "ci_high": 0.3763,
+      "n": 10
+     },
+     "retrieval_recall": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 10
+     },
+     "repeated_mistake_rate": {
+      "mean": 0.0133,
+      "stdev": 0.0422,
+      "ci_low": 0.0,
+      "ci_high": 0.04,
+      "n": 10
+     },
+     "contradiction_rate": {
+      "mean": 0.0489,
+      "stdev": 0.0094,
+      "ci_low": 0.0444,
+      "ci_high": 0.0556,
+      "n": 10
+     },
+     "context_tokens": {
+      "mean": 79.5984,
+      "stdev": 2.6153,
+      "ci_low": 78.2683,
+      "ci_high": 81.2783,
+      "n": 10
+     },
+     "active_memories": {
+      "mean": 98.2,
+      "stdev": 4.7796,
+      "ci_low": 95.4,
+      "ci_high": 101.0,
+      "n": 10
+     },
+     "stored_tokens": {
+      "mean": 1473.0,
+      "stdev": 110.1111,
+      "ci_low": 1410.1,
+      "ci_high": 1538.4,
+      "n": 10
+     },
+     "learning_gain": {
+      "mean": 0.0,
+      "stdev": 0.004,
+      "ci_low": -0.0024,
+      "ci_high": 0.0024,
+      "n": 10
+     },
+     "sleep_latency_ms": {
+      "mean": 7880.1139,
+      "stdev": 594.7938,
+      "ci_low": 7530.6291,
+      "ci_high": 8222.7363,
+      "n": 10
+     },
+     "sleep_cost_usd": {
+      "mean": 0.0104,
+      "stdev": 0.0008,
+      "ci_low": 0.0099,
+      "ci_high": 0.0108,
+      "n": 10
+     },
+     "sleep_llm_tokens": {
+      "mean": 41667.3,
+      "stdev": 1921.4696,
+      "ci_low": 40560.7,
+      "ci_high": 42810.5,
+      "n": 10
+     }
+    },
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7556,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.7125
+    },
+    "storage_growth": [
+     30.1,
+     44.4,
+     54.1,
+     61.3,
+     71.5,
+     75.2,
+     78.3,
+     81.2,
+     86.0,
+     90.2,
+     94.0,
+     98.2
+    ]
+   }
+  },
+  "versus_raw": {
+   "raw_hybrid": {
+    "task_success": {
+     "mean": 0.0433,
+     "stdev": 0.0473,
+     "ci_low": 0.0167,
+     "ci_high": 0.0717,
+     "n": 10
+    },
+    "context_tokens": {
+     "mean": -0.8417,
+     "stdev": 0.8728,
+     "ci_low": -1.3533,
+     "ci_high": -0.3317,
+     "n": 10
+    },
+    "active_memories": {
+     "mean": 0.0,
+     "stdev": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 10
+    },
+    "repeated_mistake_rate": {
+     "mean": 0.0,
+     "stdev": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 10
+    }
+   },
+   "rem": {
+    "task_success": {
+     "mean": 0.0917,
+     "stdev": 0.0446,
+     "ci_low": 0.065,
+     "ci_high": 0.1167,
+     "n": 10
+    },
+    "context_tokens": {
+     "mean": 14.095,
+     "stdev": 3.1726,
+     "ci_low": 12.3316,
+     "ci_high": 16.0633,
+     "n": 10
+    },
+    "active_memories": {
+     "mean": -41.3,
+     "stdev": 5.8888,
+     "ci_low": -44.7,
+     "ci_high": -37.8,
+     "n": 10
+    },
+    "repeated_mistake_rate": {
+     "mean": 0.0,
+     "stdev": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 10
+    }
+   }
+  }
+ },
+ "results": {
+  "raw": {
+   "200": {
+    "task_success": 0.7667,
+    "success_by_category": {
+     "changing": 0.4444,
+     "conflicting": 0.7778,
+     "multi": 0.6667,
+     "persistent": 1.0,
+     "procedure": 0.8333
+    },
+    "retrieval_precision": 0.6964,
+    "retrieval_recall": 0.7917,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.2667,
+    "context_tokens": 64.85,
+    "active_memories": 142,
+    "stored_tokens": 1868,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     76,
+     88,
+     101,
+     110,
+     118,
+     126,
+     134,
+     142
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "201": {
+    "task_success": 0.8333,
+    "success_by_category": {
+     "changing": 0.8889,
+     "conflicting": 0.7778,
+     "multi": 0.8889,
+     "persistent": 1.0,
+     "procedure": 0.75
+    },
+    "retrieval_precision": 0.6982,
+    "retrieval_recall": 0.9583,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0889,
+    "context_tokens": 67.8,
+    "active_memories": 139,
+    "stored_tokens": 1881,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     61,
+     75,
+     87,
+     99,
+     108,
+     115,
+     123,
+     131,
+     139
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "202": {
+    "task_success": 0.7,
+    "success_by_category": {
+     "changing": 0.5556,
+     "conflicting": 0.7778,
+     "multi": 0.7778,
+     "persistent": 1.0,
+     "procedure": 0.5833
+    },
+    "retrieval_precision": 0.7071,
+    "retrieval_recall": 0.8611,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.1778,
+    "context_tokens": 62.4667,
+    "active_memories": 139,
+    "stored_tokens": 1830,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     76,
+     88,
+     100,
+     108,
+     116,
+     124,
+     131,
+     139
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "203": {
+    "task_success": 0.7667,
+    "success_by_category": {
+     "changing": 0.8889,
+     "conflicting": 0.7778,
+     "multi": 0.6667,
+     "persistent": 1.0,
+     "procedure": 0.6667
+    },
+    "retrieval_precision": 0.7071,
+    "retrieval_recall": 0.9306,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.1333,
+    "context_tokens": 64.1333,
+    "active_memories": 137,
+    "stored_tokens": 1846,
+    "storage_growth": [
+     18,
+     35,
+     49,
+     61,
+     75,
+     87,
+     98,
+     106,
+     113,
+     121,
+     129,
+     137
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "204": {
+    "task_success": 0.6667,
+    "success_by_category": {
+     "changing": 0.5556,
+     "conflicting": 0.7778,
+     "multi": 0.5556,
+     "persistent": 1.0,
+     "procedure": 0.5833
+    },
+    "retrieval_precision": 0.7071,
+    "retrieval_recall": 0.8333,
+    "repeated_mistake_rate": 0.1333,
+    "contradiction_rate": 0.2222,
+    "context_tokens": 69.1167,
+    "active_memories": 136,
+    "stored_tokens": 1889,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     75,
+     86,
+     97,
+     105,
+     113,
+     121,
+     128,
+     136
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "205": {
+    "task_success": 0.8833,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 0.8889,
+     "persistent": 1.0,
+     "procedure": 0.8333
+    },
+    "retrieval_precision": 0.7071,
+    "retrieval_recall": 0.9861,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0667,
+    "context_tokens": 66.8333,
+    "active_memories": 138,
+    "stored_tokens": 1861,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     61,
+     74,
+     86,
+     99,
+     108,
+     116,
+     124,
+     130,
+     138
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "206": {
+    "task_success": 0.7333,
+    "success_by_category": {
+     "changing": 0.7778,
+     "conflicting": 0.7778,
+     "multi": 0.6667,
+     "persistent": 1.0,
+     "procedure": 0.625
+    },
+    "retrieval_precision": 0.7042,
+    "retrieval_recall": 0.9028,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.1556,
+    "context_tokens": 66.4,
+    "active_memories": 141,
+    "stored_tokens": 1881,
+    "storage_growth": [
+     18,
+     35,
+     49,
+     61,
+     74,
+     86,
+     99,
+     110,
+     118,
+     126,
+     134,
+     141
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "207": {
+    "task_success": 0.7333,
+    "success_by_category": {
+     "changing": 0.6667,
+     "conflicting": 0.7778,
+     "multi": 0.5556,
+     "persistent": 1.0,
+     "procedure": 0.7083
+    },
+    "retrieval_precision": 0.7089,
+    "retrieval_recall": 0.8472,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.2222,
+    "context_tokens": 66.1167,
+    "active_memories": 142,
+    "stored_tokens": 1889,
+    "storage_growth": [
+     18,
+     36,
+     48,
+     60,
+     74,
+     86,
+     100,
+     110,
+     118,
+     126,
+     134,
+     142
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "208": {
+    "task_success": 0.7167,
+    "success_by_category": {
+     "changing": 0.4444,
+     "conflicting": 0.7778,
+     "multi": 0.5556,
+     "persistent": 1.0,
+     "procedure": 0.75
+    },
+    "retrieval_precision": 0.7,
+    "retrieval_recall": 0.8056,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.2444,
+    "context_tokens": 62.25,
+    "active_memories": 140,
+    "stored_tokens": 1846,
+    "storage_growth": [
+     18,
+     35,
+     49,
+     61,
+     75,
+     87,
+     99,
+     108,
+     116,
+     124,
+     132,
+     140
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "209": {
+    "task_success": 0.7667,
+    "success_by_category": {
+     "changing": 0.6667,
+     "conflicting": 0.7778,
+     "multi": 0.5556,
+     "persistent": 1.0,
+     "procedure": 0.7917
+    },
+    "retrieval_precision": 0.6952,
+    "retrieval_recall": 0.8611,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.2,
+    "context_tokens": 65.0667,
+    "active_memories": 141,
+    "stored_tokens": 1893,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     76,
+     88,
+     100,
+     110,
+     118,
+     125,
+     133,
+     141
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   }
+  },
+  "raw_hybrid": {
+   "200": {
+    "task_success": 0.8667,
+    "success_by_category": {
+     "changing": 0.8889,
+     "conflicting": 0.7778,
+     "multi": 0.8889,
+     "persistent": 1.0,
+     "procedure": 0.8333
+    },
+    "retrieval_precision": 0.7027,
+    "retrieval_recall": 0.9583,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0889,
+    "context_tokens": 62.9833,
+    "active_memories": 142,
+    "stored_tokens": 1868,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     76,
+     88,
+     101,
+     110,
+     118,
+     126,
+     134,
+     142
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "201": {
+    "task_success": 0.8333,
+    "success_by_category": {
+     "changing": 0.8889,
+     "conflicting": 0.7778,
+     "multi": 0.8889,
+     "persistent": 1.0,
+     "procedure": 0.75
+    },
+    "retrieval_precision": 0.7024,
+    "retrieval_recall": 0.9583,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0889,
+    "context_tokens": 65.5167,
+    "active_memories": 139,
+    "stored_tokens": 1881,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     61,
+     75,
+     87,
+     99,
+     108,
+     115,
+     123,
+     131,
+     139
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "202": {
+    "task_success": 0.8,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.5833
+    },
+    "retrieval_precision": 0.7071,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 63.0,
+    "active_memories": 139,
+    "stored_tokens": 1830,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     76,
+     88,
+     100,
+     108,
+     116,
+     124,
+     131,
+     139
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "203": {
+    "task_success": 0.7667,
+    "success_by_category": {
+     "changing": 0.8889,
+     "conflicting": 0.7778,
+     "multi": 0.6667,
+     "persistent": 1.0,
+     "procedure": 0.6667
+    },
+    "retrieval_precision": 0.7071,
+    "retrieval_recall": 0.9306,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.1333,
+    "context_tokens": 63.45,
+    "active_memories": 137,
+    "stored_tokens": 1846,
+    "storage_growth": [
+     18,
+     35,
+     49,
+     61,
+     75,
+     87,
+     98,
+     106,
+     113,
+     121,
+     129,
+     137
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "204": {
+    "task_success": 0.6667,
+    "success_by_category": {
+     "changing": 0.5556,
+     "conflicting": 0.7778,
+     "multi": 0.5556,
+     "persistent": 1.0,
+     "procedure": 0.5833
+    },
+    "retrieval_precision": 0.7095,
+    "retrieval_recall": 0.8333,
+    "repeated_mistake_rate": 0.1333,
+    "contradiction_rate": 0.2222,
+    "context_tokens": 68.85,
+    "active_memories": 136,
+    "stored_tokens": 1889,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     75,
+     86,
+     97,
+     105,
+     113,
+     121,
+     128,
+     136
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "205": {
+    "task_success": 0.9,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.8333
+    },
+    "retrieval_precision": 0.7095,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 65.5833,
+    "active_memories": 138,
+    "stored_tokens": 1861,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     61,
+     74,
+     86,
+     99,
+     108,
+     116,
+     124,
+     130,
+     138
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "206": {
+    "task_success": 0.7333,
+    "success_by_category": {
+     "changing": 0.7778,
+     "conflicting": 0.7778,
+     "multi": 0.6667,
+     "persistent": 1.0,
+     "procedure": 0.625
+    },
+    "retrieval_precision": 0.7071,
+    "retrieval_recall": 0.9028,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.1556,
+    "context_tokens": 65.5333,
+    "active_memories": 141,
+    "stored_tokens": 1881,
+    "storage_growth": [
+     18,
+     35,
+     49,
+     61,
+     74,
+     86,
+     99,
+     110,
+     118,
+     126,
+     134,
+     141
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "207": {
+    "task_success": 0.7833,
+    "success_by_category": {
+     "changing": 0.7778,
+     "conflicting": 0.7778,
+     "multi": 0.7778,
+     "persistent": 1.0,
+     "procedure": 0.7083
+    },
+    "retrieval_precision": 0.7098,
+    "retrieval_recall": 0.9028,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.1556,
+    "context_tokens": 65.25,
+    "active_memories": 142,
+    "stored_tokens": 1889,
+    "storage_growth": [
+     18,
+     36,
+     48,
+     60,
+     74,
+     86,
+     100,
+     110,
+     118,
+     126,
+     134,
+     142
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "208": {
+    "task_success": 0.7667,
+    "success_by_category": {
+     "changing": 0.6667,
+     "conflicting": 0.7778,
+     "multi": 0.6667,
+     "persistent": 1.0,
+     "procedure": 0.75
+    },
+    "retrieval_precision": 0.7024,
+    "retrieval_recall": 0.875,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.1778,
+    "context_tokens": 62.5167,
+    "active_memories": 140,
+    "stored_tokens": 1846,
+    "storage_growth": [
+     18,
+     35,
+     49,
+     61,
+     75,
+     87,
+     99,
+     108,
+     116,
+     124,
+     132,
+     140
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   },
+   "209": {
+    "task_success": 0.8833,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.7917
+    },
+    "retrieval_precision": 0.6982,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 63.9333,
+    "active_memories": 141,
+    "stored_tokens": 1893,
+    "storage_growth": [
+     18,
+     36,
+     50,
+     62,
+     76,
+     88,
+     100,
+     110,
+     118,
+     125,
+     133,
+     141
+    ],
+    "learning_gain": null,
+    "sleep_latency_ms": null,
+    "sleep_cost_usd": null,
+    "sleep_llm_tokens": null
+   }
+  },
+  "rem": {
+   "200": {
+    "task_success": 0.8833,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.6667,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.8333
+    },
+    "retrieval_precision": 0.3372,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0667,
+    "context_tokens": 78.8167,
+    "active_memories": 98,
+    "stored_tokens": 1368,
+    "storage_growth": [
+     30,
+     45,
+     52,
+     58,
+     71,
+     72,
+     73,
+     79,
+     85,
+     89,
+     94,
+     98
+    ],
+    "learning_gain": 0.006,
+    "sleep_latency_ms": 7396.7033,
+    "sleep_cost_usd": 0.009626,
+    "sleep_llm_tokens": 39690
+   },
+   "201": {
+    "task_success": 0.8667,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.75
+    },
+    "retrieval_precision": 0.3589,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 82.15,
+    "active_memories": 92,
+    "stored_tokens": 1353,
+    "storage_growth": [
+     30,
+     44,
+     56,
+     63,
+     73,
+     75,
+     79,
+     78,
+     80,
+     86,
+     89,
+     92
+    ],
+    "learning_gain": 0.0,
+    "sleep_latency_ms": 7826.3358,
+    "sleep_cost_usd": 0.010046,
+    "sleep_llm_tokens": 40696
+   },
+   "202": {
+    "task_success": 0.8,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.5833
+    },
+    "retrieval_precision": 0.4134,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 78.4667,
+    "active_memories": 106,
+    "stored_tokens": 1680,
+    "storage_growth": [
+     30,
+     46,
+     57,
+     67,
+     75,
+     77,
+     82,
+     88,
+     93,
+     99,
+     102,
+     106
+    ],
+    "learning_gain": -0.006,
+    "sleep_latency_ms": 8388.375,
+    "sleep_cost_usd": 0.010718,
+    "sleep_llm_tokens": 43367
+   },
+   "203": {
+    "task_success": 0.8167,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.6667,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.6667
+    },
+    "retrieval_precision": 0.3533,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0667,
+    "context_tokens": 79.5167,
+    "active_memories": 98,
+    "stored_tokens": 1512,
+    "storage_growth": [
+     30,
+     43,
+     52,
+     57,
+     68,
+     71,
+     75,
+     81,
+     87,
+     90,
+     94,
+     98
+    ],
+    "learning_gain": 0.006,
+    "sleep_latency_ms": 7615.9058,
+    "sleep_cost_usd": 0.009862,
+    "sleep_llm_tokens": 40413
+   },
+   "204": {
+    "task_success": 0.8,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.5833
+    },
+    "retrieval_precision": 0.3723,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.1333,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 80.05,
+    "active_memories": 102,
+    "stored_tokens": 1570,
+    "storage_growth": [
+     30,
+     44,
+     52,
+     61,
+     71,
+     73,
+     76,
+     80,
+     85,
+     92,
+     97,
+     102
+    ],
+    "learning_gain": -0.006,
+    "sleep_latency_ms": 8007.5625,
+    "sleep_cost_usd": 0.010438,
+    "sleep_llm_tokens": 41503
+   },
+   "205": {
+    "task_success": 0.9,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.8333
+    },
+    "retrieval_precision": 0.3524,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 77.0167,
+    "active_memories": 104,
+    "stored_tokens": 1526,
+    "storage_growth": [
+     30,
+     42,
+     55,
+     62,
+     72,
+     75,
+     79,
+     83,
+     90,
+     93,
+     99,
+     104
+    ],
+    "learning_gain": 0.0,
+    "sleep_latency_ms": 8563.6525,
+    "sleep_cost_usd": 0.011277,
+    "sleep_llm_tokens": 43705
+   },
+   "206": {
+    "task_success": 0.8167,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.625
+    },
+    "retrieval_precision": 0.3765,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 77.0333,
+    "active_memories": 99,
+    "stored_tokens": 1501,
+    "storage_growth": [
+     31,
+     46,
+     55,
+     63,
+     73,
+     81,
+     85,
+     84,
+     90,
+     92,
+     95,
+     99
+    ],
+    "learning_gain": 0.0,
+    "sleep_latency_ms": 8709.8042,
+    "sleep_cost_usd": 0.0117,
+    "sleep_llm_tokens": 44883
+   },
+   "207": {
+    "task_success": 0.85,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.7083
+    },
+    "retrieval_precision": 0.3729,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 79.0,
+    "active_memories": 97,
+    "stored_tokens": 1488,
+    "storage_growth": [
+     30,
+     45,
+     56,
+     63,
+     72,
+     79,
+     80,
+     80,
+     83,
+     88,
+     91,
+     97
+    ],
+    "learning_gain": 0.0,
+    "sleep_latency_ms": 8157.5333,
+    "sleep_cost_usd": 0.01094,
+    "sleep_llm_tokens": 42803
+   },
+   "208": {
+    "task_success": 0.8667,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.75
+    },
+    "retrieval_precision": 0.347,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 78.2167,
+    "active_memories": 92,
+    "stored_tokens": 1326,
+    "storage_growth": [
+     30,
+     46,
+     54,
+     58,
+     69,
+     76,
+     76,
+     78,
+     83,
+     85,
+     88,
+     92
+    ],
+    "learning_gain": 0.0,
+    "sleep_latency_ms": 6909.1417,
+    "sleep_cost_usd": 0.009338,
+    "sleep_llm_tokens": 39039
+   },
+   "209": {
+    "task_success": 0.8833,
+    "success_by_category": {
+     "changing": 1.0,
+     "conflicting": 0.7778,
+     "multi": 1.0,
+     "persistent": 1.0,
+     "procedure": 0.7917
+    },
+    "retrieval_precision": 0.3384,
+    "retrieval_recall": 1.0,
+    "repeated_mistake_rate": 0.0,
+    "contradiction_rate": 0.0444,
+    "context_tokens": 85.7167,
+    "active_memories": 94,
+    "stored_tokens": 1406,
+    "storage_growth": [
+     30,
+     43,
+     52,
+     61,
+     71,
+     73,
+     78,
+     81,
+     84,
+     88,
+     91,
+     94
+    ],
+    "learning_gain": 0.0,
+    "sleep_latency_ms": 7226.125,
+    "sleep_cost_usd": 0.009797,
+    "sleep_llm_tokens": 40574
+   }
+  }
+ }
+}

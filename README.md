@@ -78,16 +78,18 @@ protected memory without your approval. See the [sleep engine design](docs/archi
 
 ## Does it help?
 
-REM Bench compares agents on the same synthetic scenarios. These are 10 held-out seeds,
-except where stated, with no LLM involved:
+REM Bench compares agents on the same synthetic scenarios. These are 10 held-out seeds (5 for 30 sessions):
 
 | Task success | Raw memory | Raw memory, REM's retrieval | REM | REM − raw memory |
 |---|---|---|---|---|
-| 12 sessions | 73.3 % | 76.3 % | **82.8 %** | +9.5 points [5.5, 13.3] |
-| 30 sessions (5 seeds) | 79.3 % | 81.7 % | **92.9 %** | +13.6 points [8.9, 16.6] |
+| 12 sessions | 75.7 % | 80.0 % | **84.7 %** | +9.0 points [6.3, 11.5] |
+| 30 sessions | 80.2 % | 83.1 % | **93.9 %** | +13.7 points [9.6, 18.0] |
 
-Brackets are 95 % intervals. Almost all of the gain is on facts that changed over time. Procedures barely improve, and
-REM uses about 25 % more context per question.
+Brackets are 95 % intervals. Most of the gain is on facts that changed and questions that need several facts.
+Procedures improve only over 30 sessions, and REM uses about 25 % more context per question.
+
+These results use REM's built-in rules, without an LLM. With `gpt-6-luna` writing the lessons, REM scored 84.8 % and
+94.4 %: as good as the rules, but not measurably better on these simple sentences.
 
 Read these with care. The benchmark is synthetic and written by the same people as REM. In it, **turning off any
 single mechanism** (reconsolidation, maturation, forgetting or association) **hardly changes task success**, so it
@@ -103,8 +105,8 @@ embeddings before you store data: vectors from different models cannot be compar
 
 ## Status
 
-Version 0.1, not yet used in production. Not tested so far: a real LLM or embedding provider, more than one machine,
-and trace export. The LLM path is tested against a scripted server.
+Version 0.1, not yet used in production. One real LLM has been tested, for reflection (`gpt-6-luna`). Not tested so
+far: a real embedding provider, more than one machine, and trace export.
 
 REM is not fast with large memories yet: median recall took 61 ms with 1,000 memories and 475 ms with 10,000 on a
 laptop, and sleep slows down in the same way.

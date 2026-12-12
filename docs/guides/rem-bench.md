@@ -13,8 +13,9 @@ different memory through the same sessions, on the real engine and a real databa
 - **Limits per question.** Five memories and 150 tokens, unless stated otherwise.
 - **Statistics.** The seed is the unit of replication. Intervals are 95 % bootstrap intervals over seeds, and
   comparisons are paired by seed. They are not corrected for the number of comparisons.
-- **Seeds.** 0–9 are for development, and everything below uses seeds from 100. Development runs exposed two defects,
-  which were fixed before the held-out runs: knowledge ranked below its own episodes, and procedures adapted too slowly.
+- **Seeds.** 0–9 are for development, and everything below uses seeds from 200. Earlier results used seeds 100–109.
+  Runs with a language model on those seeds exposed defects in REM, so after the fixes all results were measured again
+  on seeds that had not been used. See [what the first runs exposed](#what-the-first-runs-with-a-model-exposed).
 
 | Configuration | Memory |
 |---|---|
@@ -29,46 +30,78 @@ Task success, and how much REM differs from each baseline:
 
 | Run | `raw` | `raw_hybrid` | `rem` | `rem` − `raw` | `rem` − `raw_hybrid` |
 |---|---|---|---|---|---|
-| [Main](../../benchmarks/reports/main.md), 10 seeds | 0.733 | 0.763 | **0.828** | +0.095 [0.055, 0.133] | +0.065 [0.035, 0.093] |
-| [Confident reader](../../benchmarks/reports/confident-reader.md), 10 seeds | 0.733 | 0.763 | **0.797** | +0.063 [0.030, 0.095] | +0.033 [0.008, 0.058] |
-| [Tight context](../../benchmarks/reports/tight-context.md), 10 seeds | 0.727 | 0.687 | **0.797** | +0.070 [0.022, 0.113] | +0.110 [0.053, 0.160] |
-| [Long horizon](../../benchmarks/reports/long-horizon.md), 5 seeds | 0.793 | 0.817 | **0.929** | +0.136 [0.089, 0.166] | +0.112 [0.075, 0.146] |
+| [Main](../../benchmarks/reports/main.md), 10 seeds | 0.757 | 0.800 | **0.847** | +0.090 [0.063, 0.115] | +0.047 [0.022, 0.073] |
+| [Confident reader](../../benchmarks/reports/confident-reader.md), 10 seeds | 0.757 | 0.800 | **0.808** | +0.052 [0.020, 0.082] | +0.008 [−0.023, 0.040] |
+| [Tight context](../../benchmarks/reports/tight-context.md), 10 seeds | 0.732 | 0.725 | **0.823** | +0.092 [0.067, 0.120] | +0.098 [0.072, 0.127] |
+| [Long horizon](../../benchmarks/reports/long-horizon.md), 5 seeds | 0.802 | 0.831 | **0.939** | +0.137 [0.096, 0.180] | +0.108 [0.057, 0.170] |
 
-Without memory, the agent scores 0.087 in the main run. The confident reader trusts the most confident memory
+Without memory, the agent scores 0.117 in the main run. The confident reader trusts the most confident memory
 instead of the newest. Tight context allows 3 memories and 60 tokens. Long horizon has 30 sessions.
 
 **Where REM is better**
 
-- Facts that changed: 1.000 against 0.622 for `raw` in the main run. Without sleep, repeated old statements crowd the
-  update out of the few memories that fit.
-- Active memories: 94 against 140 after 12 sessions, and 131 against 316 after 30.
+- Facts that changed: 1.000 against 0.689 for `raw` in the main run. Without sleep, repeated old statements crowd the
+  update out of the few memories that fit. Questions that need several facts improve for the same reason (1.000
+  against 0.678).
+- Repeated mistakes over 30 sessions: 0.031 against 0.170 (difference −0.139 [−0.209, −0.066]).
+- Active memories: 95 against 140 after 12 sessions, and 131 against 315 after 30.
 
 **Where REM is not better, or is worse**
 
-- **Procedures** barely improve: 0.658 against 0.654 in the main run. With tight context REM is worse (0.596 against
-  0.646) and repeats more mistakes (0.109 against 0.053; difference +0.056 [0.020, 0.094]).
-- **Conflicting reports** do not improve: 0.767 against 0.778 in the main run.
-- **Context** is larger: 82 tokens per question against 66 in the main run. Procedures are longer than episodes.
-- **Precision** is lower: 0.349 against 0.704. Much of this comes from merging duplicates. `raw` fills its five places
+- **Confident reader.** REM is not measurably better than `raw_hybrid`, which has the same retrieval and never sleeps.
+  An agent that trusts confidence over recency loses most of the benefit of sleep.
+- **Procedures** do not improve in 12 sessions: 0.708 against 0.713 in the main run, and 0.658 against 0.688 with
+  tight context. They do over 30 sessions: 0.867 against 0.790.
+- **Conflicting reports** do not improve: 0.756 against 0.778 in the main run.
+- **Context** is larger: 80 tokens per question against 66 in the main run. Procedures are longer than episodes.
+- **Precision** is lower: 0.344 against 0.703. Much of this comes from merging duplicates. `raw` fills its five places
   with copies of the same relevant statement, and each copy counts as relevant.
+
+## With a language model
+
+The same scenarios, with `gpt-6-luna` writing the lessons during sleep. The agent is still a fixed policy, and
+embeddings are still the offline hashing embedder.
+
+| Run | `raw` | `raw_hybrid` | `rem`, rules | `rem`, model | model − `raw` | model − rules |
+|---|---|---|---|---|---|---|
+| [12 sessions](../../benchmarks/reports/model-main.md), 10 seeds | 0.757 | 0.800 | 0.847 | **0.848** | +0.092 [0.065, 0.117] | +0.002 [0.000, 0.005] |
+| [30 sessions](../../benchmarks/reports/model-long-horizon.md), 5 seeds | 0.802 | 0.831 | 0.939 | **0.944** | +0.142 [0.101, 0.183] | +0.005 [0.000, 0.014] |
+
+**The model does as well as the rules here, and not measurably better.** The generated sentences are ones the rules
+already understand, and scores leave little room above them. A model should matter on free text that the rules cannot
+read, but this benchmark does not test that.
+
+A sleep cycle took about 8 seconds and cost about $0.0009, at $0.10 per million input tokens and $0.50 per million
+output tokens. These are single runs of a model whose answers vary.
+
+### What the first runs with a model exposed
+
+On seeds 100–109, with the code of that time, REM with the model scored 0.818 over 12 sessions (rules: 0.828). Over
+30 sessions it scored 0.804, below `raw_hybrid` (0.817) and far below the rules (0.929). Four defects were found and fixed:
+
+- The model repeated recorded outcomes as extra memories, which crowded out others.
+- It combined several facts into one memory, and recall then hid the separate facts.
+- The tokenizer damaged quoted words that start with "s".
+- If the model read one experience as two values of the same thing, the sleep cycle failed on every retry. This
+  stopped the first run on the new seeds. The fix left the rule-based `rem` scores unchanged, checked for 12 and 30 sessions.
 
 ## What the ablations show
 
 | Configuration | Task success | Active memories |
 |---|---|---|
-| `rem` | 0.828 | 94 |
-| `rem_dense` (the retrieval of `raw`) | 0.828 | 94 |
-| `rem_no_reconsolidation` | 0.830 | 109 |
-| `rem_no_maturation` | 0.828 | 94 |
-| `rem_no_forgetting` | 0.828 | 156 |
-| `rem_no_association` | 0.828 | 94 |
+| `rem` | 0.847 | 95 |
+| `rem_dense` (the retrieval of `raw`) | 0.847 | 95 |
+| `rem_no_reconsolidation` | 0.850 | 109 |
+| `rem_no_maturation` | 0.847 | 95 |
+| `rem_no_forgetting` | 0.845 | 156 |
+| `rem_no_association` | 0.847 | 95 |
 
 **No ablated mechanism changes task success in a meaningful way.** The benefit seems to come from what they all
 share: consolidation itself. Forgetting keeps storage smaller. This benchmark gives no evidence that reconsolidation,
 maturation or association improve task success. That may be because the scenarios are too easy to need them, or
 because they do not help. It cannot tell which.
 
-**Learning gain is about zero** in the main run: 0.002 [−0.001, 0.004]. It compares the same questions just before and
+**Learning gain is about zero** in the main run: 0.001 [−0.001, 0.002]. It compares the same questions just before and
 just after each sleep. New episodes can be recalled before sleep, so a single cycle changes few answers. The advantage
 over `raw` builds up across cycles instead. With the confident reader, the gain is 0.023.
 
@@ -76,8 +109,7 @@ over `raw` builds up across cycles instead. With the confident reader, the gain 
 
 - **Bias.** The authors of REM wrote the scenarios, the agent and the rule-based reflector. The reflector understands
   the kinds of sentence that the generator writes. Expect smaller gains on real text.
-- **No language model** was used, neither for the agent nor for reflection. Sleep cost is therefore zero here. These
-  results do not say how REM performs with one.
+- **Models.** One language model was tested, for reflection only. No run used a model as the agent or real embeddings.
 - **Synthetic and small.** Ten facts and four tasks per scenario. An external benchmark is still needed.
 - **Not a reproduction** of Microsoft's paper, which used other data and models.
 
@@ -86,11 +118,13 @@ over `raw` builds up across cycles instead. With the confident reader, the gain 
 ```bash
 export REM_DATABASE_URL=postgresql+asyncpg://...   # with migrations applied
 rem-bench run --seeds 5 --output benchmarks/reports/local/mine
-scripts/reproduce-benchmarks.sh                    # everything above; about an hour on 4 cores
+scripts/reproduce-benchmarks.sh                    # the rule-based results; about an hour on 4 cores
+REM_BENCH_MODEL=1 scripts/reproduce-benchmarks.sh  # also the model results; needs a configured LLM and costs money
 ```
 
-The runner uses a temporary tenant and deletes it afterwards. All metrics repeat exactly, except sleep latency. Each
-report has a `.json` file with every seed and a `.csv` file. You can also start runs on the dashboard's evaluation page.
+The runner uses a temporary tenant and deletes it afterwards. Without a model, metrics repeat
+exactly except sleep latency, and context tokens in the rare case of a tie between memories. Each report has a
+`.json` file with every seed and a `.csv` file. You can also start runs on the dashboard's evaluation page.
 
 To measure an LLM or real embeddings, configure them and add `--use-configured-models`. This costs money, and its
 results will vary between runs.
