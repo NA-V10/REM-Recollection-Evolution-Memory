@@ -229,15 +229,8 @@ class SleepEngine:
         for evidence in plan.evidence:
             if evidence.memory_id not in skipped:
                 await service.add_evidence(evidence.memory_id, evidence.experience_ids, evidence.stance)
-        for link in plan.links:
-            await service.link(
-                link.source_id,
-                link.target_id,
-                link.type,
-                weight=link.weight,
-                basis=link.basis,
-                is_hypothesis=link.is_hypothesis,
-            )
+        for start in range(0, len(plan.links), 500):
+            await service.link(plan.links[start : start + 500])
         counts["linked"] = len(plan.links)
         counts["proposed"] = await self._save_proposals(db, ctx)
         await self._finish_experiences(db, ctx)

@@ -18,9 +18,10 @@ from rem_engine.core.enums import (
 )
 from rem_engine.core.models import Entity, Experience, Memory, MemoryEntity, MemoryEvidence
 from rem_engine.governance.safety import looks_like_injection
+from rem_engine.memory.service import NewLink
 from rem_engine.memory.text import content_words, is_near_duplicate, sentences
 from rem_engine.sleep.context import CycleContext
-from rem_engine.sleep.plan import ArchiveKind, ArchiveOp, EvidenceOp, LinkOp
+from rem_engine.sleep.plan import ArchiveKind, ArchiveOp, EvidenceOp
 
 _ALL = list(MemoryType)
 _COMMON_ENTITY = 20
@@ -57,7 +58,7 @@ def _drop_beaten_rivals(ctx: CycleContext) -> None:
             continue
         if _archive(ctx, belief.original, ArchiveKind.SUPERSEDED, "Lost a conflict during reconsolidation"):
             ctx.plan.link(
-                LinkOp(
+                NewLink(
                     source_id=belief.superseded_by,
                     target_id=belief.id,
                     type=RelationType.SUPERSEDES,
@@ -108,7 +109,7 @@ async def _merge_duplicates(ctx: CycleContext) -> None:
             if _archive(ctx, other, ArchiveKind.DUPLICATE, f"Duplicate of {keeper.id}"):
                 inherited.setdefault(keeper.id, []).append(other.id)
                 ctx.plan.link(
-                    LinkOp(
+                    NewLink(
                         source_id=keeper.id,
                         target_id=other.id,
                         type=RelationType.SUPERSEDES,
@@ -225,7 +226,7 @@ def _link_provenance(ctx: CycleContext, by_experience: dict[uuid.UUID, list[Memo
                     link = (episode.id, belief.id, RelationType.SUPPORTS)
                 else:
                     continue
-                ctx.plan.link(LinkOp(source_id=link[0], target_id=link[1], type=link[2], basis="evidence"))
+                ctx.plan.link(NewLink(source_id=link[0], target_id=link[1], type=link[2], basis="evidence"))
 
 
 def _link_recoveries(ctx: CycleContext, by_experience: dict[uuid.UUID, list[Memory]]) -> None:
@@ -240,8 +241,10 @@ def _link_recoveries(ctx: CycleContext, by_experience: dict[uuid.UUID, list[Memo
         elif x.outcome is Outcome.SUCCESS and key in last_failure:
             for a in by_experience.get(last_failure.pop(key).id, []):
                 for b in by_experience.get(x.id, []):
+                    if a.id == b.id:
+                        continue
                     ctx.plan.link(
-                        LinkOp(
+                        NewLink(
                             source_id=b.id,
                             target_id=a.id,
                             type=RelationType.RELATED_TO,
@@ -256,8 +259,10 @@ def _link_causes(ctx: CycleContext, by_experience: dict[uuid.UUID, list[Memory]]
         for cause in reflection.causes:
             for effect in by_experience.get(cause.effect, []):
                 for origin in by_experience.get(cause.cause, []):
+                    if origin.id == effect.id:
+                        continue  # merged duplicates can carry both events
                     ctx.plan.link(
-                        LinkOp(
+                        NewLink(
                             source_id=effect.id,
                             target_id=origin.id,
                             type=RelationType.CAUSED_BY,
@@ -283,7 +288,7 @@ async def _link_similar(ctx: CycleContext) -> None:
             if n.similarity >= policy.similarity_threshold and n.memory_id not in gone:
                 a, b = sorted((memory_id, n.memory_id), key=str)  # symmetric: store one direction
                 ctx.plan.link(
-                    LinkOp(
+                    NewLink(
                         source_id=a,
                         target_id=b,
                         type=RelationType.SIMILAR_TO,
@@ -325,7 +330,7 @@ async def _link_shared_entities(ctx: CycleContext) -> None:
         for other, common in ranked[: ctx.config.association.max_links_per_memory]:
             a, b = sorted((create.memory_id, other), key=str)
             ctx.plan.link(
-                LinkOp(
+                NewLink(
                     source_id=a,
                     target_id=b,
                     type=RelationType.RELATED_TO,

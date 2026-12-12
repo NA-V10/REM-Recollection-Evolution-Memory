@@ -14,14 +14,16 @@ from sqlalchemy import or_, select
 from rem_engine.core.enums import ChangeType, EvidenceStance, MemoryState, MemoryType, Outcome, RelationType
 from rem_engine.core.errors import ProviderError
 from rem_engine.core.models import Experience, Memory
+from rem_engine.memory.service import NewLink
 from rem_engine.memory.text import extract_entities, is_near_duplicate
 from rem_engine.sleep.belief import Belief
 from rem_engine.sleep.context import Conflict, CycleContext, TaskPattern
-from rem_engine.sleep.plan import EvidenceRef, LinkOp, ProposalOp
+from rem_engine.sleep.plan import EvidenceRef, ProposalOp
 from rem_engine.sleep.reflection import KnownMemory, Lesson, ReflectionResult
 
 _DERIVED = [MemoryType.SEMANTIC, MemoryType.PROCEDURAL]
 _RECENT_SESSIONS = 5
+_RECENCY_DISCOUNT = 0.6
 _BACKFILL_LIMIT = 500
 
 SUPPORTS, CONTRADICTS, HISTORICAL = (
@@ -223,8 +225,11 @@ def _learn_procedure(ctx: CycleContext, pattern: TaskPattern) -> None:
     recent = {a: _recent(pattern, a) for a in sorted(pattern.approaches())}
 
     def rate(approach: str) -> float:
-        won, lost = (len({r.session_id for r in refs}) for refs in recent[approach])
-        return (won + 1) / (won + lost + 2)
+        """Success rate with newer sessions weighing more, because what works can change."""
+        won, lost = recent[approach]
+        dated = sorted([(r.occurred_at, True) for r in won] + [(r.occurred_at, False) for r in lost])
+        weights = [(_RECENCY_DISCOUNT**i, ok) for i, (_, ok) in enumerate(reversed(dated))]
+        return (sum(w for w, ok in weights if ok) + 1) / (sum(w for w, _ in weights) + 2)
 
     def last_success(approach: str) -> float:
         return max((r.occurred_at.timestamp() for r in recent[approach][0]), default=-math.inf)
@@ -477,7 +482,7 @@ def _uphold(ctx: CycleContext, primary: Belief, rivals: list[Belief]) -> bool:
 
 def _link_conflict(ctx: CycleContext, rival: Belief, primary: Belief) -> None:
     ctx.plan.link(
-        LinkOp(
+        NewLink(
             source_id=rival.id,
             target_id=primary.id,
             type=RelationType.CONTRADICTS,

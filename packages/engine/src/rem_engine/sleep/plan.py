@@ -10,8 +10,8 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from rem_engine.core.enums import ChangeType, EvidenceStance, RelationType
-from rem_engine.memory.service import NewMemory
+from rem_engine.core.enums import ChangeType, EvidenceStance
+from rem_engine.memory.service import NewLink, NewMemory
 
 
 class ArchiveKind(StrEnum):
@@ -50,15 +50,6 @@ class EvidenceOp(BaseModel):
     stance: EvidenceStance
 
 
-class LinkOp(BaseModel):
-    source_id: uuid.UUID
-    target_id: uuid.UUID
-    type: RelationType
-    weight: float = Field(1.0, ge=0, le=1)
-    basis: str
-    is_hypothesis: bool = False
-
-
 class ProposalOp(BaseModel):
     memory_id: uuid.UUID
     proposed_content: str
@@ -72,7 +63,7 @@ class SleepPlan(BaseModel):
     revisions: list[ReviseOp] = []
     archives: list[ArchiveOp] = []
     evidence: list[EvidenceOp] = []
-    links: list[LinkOp] = []
+    links: list[NewLink] = []
     proposals: list[ProposalOp] = []
     vectors: dict[uuid.UUID, list[float]] = {}
     rejected: list[str] = []
@@ -81,8 +72,8 @@ class SleepPlan(BaseModel):
     def archived_ids(self) -> set[uuid.UUID]:
         return {a.memory_id for a in self.archives}
 
-    def link(self, op: LinkOp) -> None:
-        if op.source_id != op.target_id and not any(
+    def link(self, op: NewLink) -> None:
+        if not any(
             (x.source_id, x.target_id, x.type) == (op.source_id, op.target_id, op.type) for x in self.links
         ):
             self.links.append(op)

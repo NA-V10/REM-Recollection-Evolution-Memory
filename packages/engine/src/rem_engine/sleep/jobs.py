@@ -100,11 +100,15 @@ async def _matching_cycle(db: AsyncSession, agent_id: uuid.UUID, key: str | None
     return active
 
 
-async def claim(db: AsyncSession, type_: JobType, lease_seconds: int) -> Lease | None:
+async def claim(
+    db: AsyncSession, type_: JobType, lease_seconds: int, *, target_id: uuid.UUID | None = None
+) -> Lease | None:
     """Take the oldest runnable job: pending and due, or running with an expired lease."""
+    query = select(ConsolidationJob)
+    if target_id is not None:
+        query = query.where(ConsolidationJob.cycle_id == target_id)
     job = await db.scalar(
-        select(ConsolidationJob)
-        .where(
+        query.where(
             ConsolidationJob.type == type_,
             or_(
                 (ConsolidationJob.status == CycleStatus.PENDING)

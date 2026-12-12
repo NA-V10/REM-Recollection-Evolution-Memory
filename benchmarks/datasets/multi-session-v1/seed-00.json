@@ -1,0 +1,2438 @@
+{
+ "dataset": "multi-session-v1",
+ "seed": 0,
+ "sessions": [
+  {
+   "id": "session-00",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of inventory is sqlite.",
+     "key": "database/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of identity is postgres.",
+     "key": "database/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every port convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Identity region is ap-south-1.",
+     "key": "region/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the port of checkout but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Checkout timeout is 30s.",
+     "key": "timeout/checkout"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the timeout of identity is 90s.",
+     "key": "timeout/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document reports owner settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every region convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of gateway is 300s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of identity is chen.",
+     "key": "owner/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Reports port is 7001.",
+     "key": "port/reports"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the port of inventory but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the owner of gateway is emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of ledger is mongodb.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document identity owner settings later.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "0-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "0-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "the problem came back"
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "mongodb",
+    "region/identity": "ap-south-1",
+    "owner/gateway": "emeka",
+    "timeout/gateway": "300s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "mock clock",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-01",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through identity logs while waiting for the slow query discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of gateway is 300s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Identity database is postgres.",
+     "key": "database/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of reports is 7001.",
+     "key": "port/reports"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Identity owner is chen.",
+     "key": "owner/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every database convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Checkout timeout is 30s.",
+     "key": "timeout/checkout"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of inventory is sqlite.",
+     "key": "database/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of gateway is emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The region of identity is ap-south-1.",
+     "key": "region/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Identity timeout is 90s.",
+     "key": "timeout/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of ledger is mongodb.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through search logs while waiting for the certificate renewal discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of identity but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every owner convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document checkout timeout settings later.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "1-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "1-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "the problem came back"
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "mongodb",
+    "region/identity": "ap-south-1",
+    "owner/gateway": "emeka",
+    "timeout/gateway": "300s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "mock clock",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-02",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the port of gateway but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Gateway timeout is 300s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the billing dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the database of inventory is sqlite.",
+     "key": "database/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the owner of gateway is emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document search timeout settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Ledger database is mongodb.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of search but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the region of identity is ap-south-1.",
+     "key": "region/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the owner of identity is chen.",
+     "key": "owner/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the ledger demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through gateway logs while waiting for the flaky test discussion.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "2-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "2-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "it caused downtime"
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "mongodb",
+    "region/identity": "ap-south-1",
+    "owner/gateway": "emeka",
+    "timeout/gateway": "300s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "mock clock",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-03",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document search owner settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of identity but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the owner of gateway is emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the database of ledger is mongodb.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the timeout of gateway is 300s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the ledger dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document checkout database settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered identity hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the billing demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the region of identity is ap-south-1.",
+     "key": "region/identity"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "3-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "3-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "3-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "3-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "timeout/gateway",
+       "attribute": "timeout",
+       "service": "gateway",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "3-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "owner/identity",
+       "attribute": "owner",
+       "service": "identity",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "3-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      },
+      {
+       "key": "port/reports",
+       "attribute": "port",
+       "service": "reports",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "mongodb",
+    "region/identity": "ap-south-1",
+    "owner/gateway": "emeka",
+    "timeout/gateway": "300s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "mock clock",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-04",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Identity region is ap-south-1.",
+     "key": "region/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of inventory but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every timeout convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the database of inventory is cassandra.",
+     "key": "database/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Gateway timeout is 300s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered checkout hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the inventory demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the database of ledger is mongodb.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the owner of gateway is emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of identity is divya.",
+     "key": "owner/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every port convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through reports logs while waiting for the flaky test discussion.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "4-proc-slow query",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "slow query",
+     "approaches": [
+      "add index",
+      "bigger instance",
+      "query cache",
+      "rewrite join"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "4-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "4-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "4-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "timeout/gateway",
+       "attribute": "timeout",
+       "service": "gateway",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "4-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "database/inventory",
+       "attribute": "database",
+       "service": "inventory",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "4-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "port/reports",
+       "attribute": "port",
+       "service": "reports",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      },
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "mongodb",
+    "region/identity": "ap-south-1",
+    "owner/gateway": "emeka",
+    "timeout/gateway": "300s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "mock clock",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-05",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Gateway timeout is 300s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered ledger hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of gateway is emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of identity but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document search database settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the reports demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every port convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Ledger database is mongodb.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through reports logs while waiting for the flaky test discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the region of identity is ap-south-1.",
+     "key": "region/identity"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "5-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "5-proc-slow query",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "slow query",
+     "approaches": [
+      "add index",
+      "bigger instance",
+      "query cache",
+      "rewrite join"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "5-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/checkout",
+       "attribute": "timeout",
+       "service": "checkout",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "5-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "region/identity",
+       "attribute": "region",
+       "service": "identity",
+       "candidates": [
+        "us-east-1",
+        "eu-west-1",
+        "ap-south-1",
+        "sa-east-1",
+        "us-west-2"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "5-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "database/inventory",
+       "attribute": "database",
+       "service": "inventory",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "5-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "port/reports",
+       "attribute": "port",
+       "service": "reports",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      },
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "mongodb",
+    "region/identity": "ap-south-1",
+    "owner/gateway": "emeka",
+    "timeout/gateway": "300s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "mock clock",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-06",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the port of checkout but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through inventory logs while waiting for the slow query discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the slow query discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of identity is chen.",
+     "key": "owner/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of inventory is sqlite.",
+     "key": "database/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the owner of gateway is emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered reports hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered identity hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the region of identity is ap-south-1.",
+     "key": "region/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of identity but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the timeout of gateway is 300s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Ledger database is mongodb.",
+     "key": "database/ledger"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "6-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "6-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "6-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "port/reports",
+       "attribute": "port",
+       "service": "reports",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "6-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "6-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "database/inventory",
+       "attribute": "database",
+       "service": "inventory",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "6-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "timeout/gateway",
+       "attribute": "timeout",
+       "service": "gateway",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      },
+      {
+       "key": "owner/gateway",
+       "attribute": "owner",
+       "service": "gateway",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "mongodb",
+    "region/identity": "ap-south-1",
+    "owner/gateway": "emeka",
+    "timeout/gateway": "300s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "mock clock",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-07",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the billing dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of gateway was changed to chen.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through reports logs while waiting for the slow query discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of gateway was changed to 90s.",
+     "key": "timeout/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of ledger is now sqlite.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the identity dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through inventory logs while waiting for the flaky test discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The region of identity was changed to eu-west-1.",
+     "key": "region/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the billing demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through search logs while waiting for the flaky test discussion.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "7-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "7-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "7-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "port/reports",
+       "attribute": "port",
+       "service": "reports",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "7-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "timeout/gateway",
+       "attribute": "timeout",
+       "service": "gateway",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "7-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "owner/identity",
+       "attribute": "owner",
+       "service": "identity",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "7-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "owner/gateway",
+       "attribute": "owner",
+       "service": "gateway",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      },
+      {
+       "key": "region/identity",
+       "attribute": "region",
+       "service": "identity",
+       "candidates": [
+        "us-east-1",
+        "eu-west-1",
+        "ap-south-1",
+        "sa-east-1",
+        "us-west-2"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "sqlite",
+    "region/identity": "eu-west-1",
+    "owner/gateway": "chen",
+    "timeout/gateway": "90s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "isolate fixtures",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-08",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the reports dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document gateway owner settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered search hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document gateway timeout settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every owner convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the identity demo ran over.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "8-proc-slow query",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "slow query",
+     "approaches": [
+      "add index",
+      "bigger instance",
+      "query cache",
+      "rewrite join"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "8-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "8-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/checkout",
+       "attribute": "timeout",
+       "service": "checkout",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "8-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "8-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "owner/identity",
+       "attribute": "owner",
+       "service": "identity",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "8-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "timeout/gateway",
+       "attribute": "timeout",
+       "service": "gateway",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      },
+      {
+       "key": "timeout/checkout",
+       "attribute": "timeout",
+       "service": "checkout",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "sqlite",
+    "region/identity": "eu-west-1",
+    "owner/gateway": "chen",
+    "timeout/gateway": "90s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "isolate fixtures",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-09",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of search but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document ledger region settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the checkout demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the gateway dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the reports dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every port convention.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "9-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "9-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "9-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/checkout",
+       "attribute": "timeout",
+       "service": "checkout",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "9-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "9-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "owner/identity",
+       "attribute": "owner",
+       "service": "identity",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "9-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "timeout/checkout",
+       "attribute": "timeout",
+       "service": "checkout",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      },
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "sqlite",
+    "region/identity": "eu-west-1",
+    "owner/gateway": "chen",
+    "timeout/gateway": "90s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "isolate fixtures",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-10",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through checkout logs while waiting for the memory leak discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every timeout convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered identity hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of gateway but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of checkout but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every timeout convention.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "10-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "10-proc-slow query",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "slow query",
+     "approaches": [
+      "add index",
+      "bigger instance",
+      "query cache",
+      "rewrite join"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "10-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "database/identity",
+       "attribute": "database",
+       "service": "identity",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "10-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "region/identity",
+       "attribute": "region",
+       "service": "identity",
+       "candidates": [
+        "us-east-1",
+        "eu-west-1",
+        "ap-south-1",
+        "sa-east-1",
+        "us-west-2"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "10-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "database/inventory",
+       "attribute": "database",
+       "service": "inventory",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "10-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      },
+      {
+       "key": "owner/gateway",
+       "attribute": "owner",
+       "service": "gateway",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "sqlite",
+    "region/identity": "eu-west-1",
+    "owner/gateway": "chen",
+    "timeout/gateway": "90s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "isolate fixtures",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-11",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through search logs while waiting for the slow query discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the gateway dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the inventory demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of ledger but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the memory leak discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document inventory port settings later.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "11-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "11-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "11-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/checkout",
+       "attribute": "timeout",
+       "service": "checkout",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "11-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "owner/gateway",
+       "attribute": "owner",
+       "service": "gateway",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "11-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "database/inventory",
+       "attribute": "database",
+       "service": "inventory",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "11-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      },
+      {
+       "key": "database/identity",
+       "attribute": "database",
+       "service": "identity",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "timeout/checkout": "30s",
+    "database/identity": "postgres",
+    "port/reports": "7001",
+    "timeout/identity": "90s",
+    "database/ledger": "sqlite",
+    "region/identity": "eu-west-1",
+    "owner/gateway": "chen",
+    "timeout/gateway": "90s",
+    "owner/identity": "chen",
+    "database/inventory": "sqlite"
+   },
+   "procedures": {
+    "flaky test": "isolate fixtures",
+    "certificate renewal": "manual upload",
+    "slow query": "bigger instance",
+    "schema migration": "shadow table"
+   }
+  }
+ ],
+ "questions": {
+  "timeout/checkout": {
+   "key": "timeout/checkout",
+   "attribute": "timeout",
+   "service": "checkout",
+   "candidates": [
+    "30s",
+    "45s",
+    "90s",
+    "120s",
+    "300s"
+   ]
+  },
+  "database/identity": {
+   "key": "database/identity",
+   "attribute": "database",
+   "service": "identity",
+   "candidates": [
+    "postgres",
+    "mysql",
+    "cassandra",
+    "mongodb",
+    "sqlite"
+   ]
+  },
+  "port/reports": {
+   "key": "port/reports",
+   "attribute": "port",
+   "service": "reports",
+   "candidates": [
+    "5432",
+    "6543",
+    "7001",
+    "8088",
+    "9200",
+    "4317"
+   ]
+  },
+  "timeout/identity": {
+   "key": "timeout/identity",
+   "attribute": "timeout",
+   "service": "identity",
+   "candidates": [
+    "30s",
+    "45s",
+    "90s",
+    "120s",
+    "300s"
+   ]
+  },
+  "database/ledger": {
+   "key": "database/ledger",
+   "attribute": "database",
+   "service": "ledger",
+   "candidates": [
+    "postgres",
+    "mysql",
+    "cassandra",
+    "mongodb",
+    "sqlite"
+   ]
+  },
+  "region/identity": {
+   "key": "region/identity",
+   "attribute": "region",
+   "service": "identity",
+   "candidates": [
+    "us-east-1",
+    "eu-west-1",
+    "ap-south-1",
+    "sa-east-1",
+    "us-west-2"
+   ]
+  },
+  "owner/gateway": {
+   "key": "owner/gateway",
+   "attribute": "owner",
+   "service": "gateway",
+   "candidates": [
+    "alice",
+    "bruno",
+    "chen",
+    "divya",
+    "emeka",
+    "farah"
+   ]
+  },
+  "timeout/gateway": {
+   "key": "timeout/gateway",
+   "attribute": "timeout",
+   "service": "gateway",
+   "candidates": [
+    "30s",
+    "45s",
+    "90s",
+    "120s",
+    "300s"
+   ]
+  },
+  "owner/identity": {
+   "key": "owner/identity",
+   "attribute": "owner",
+   "service": "identity",
+   "candidates": [
+    "alice",
+    "bruno",
+    "chen",
+    "divya",
+    "emeka",
+    "farah"
+   ]
+  },
+  "database/inventory": {
+   "key": "database/inventory",
+   "attribute": "database",
+   "service": "inventory",
+   "candidates": [
+    "postgres",
+    "mysql",
+    "cassandra",
+    "mongodb",
+    "sqlite"
+   ]
+  }
+ },
+ "approaches": {
+  "flaky test": [
+   "rerun suite",
+   "isolate fixtures",
+   "increase timeout",
+   "mock clock"
+  ],
+  "certificate renewal": [
+   "manual upload",
+   "acme client",
+   "extend expiry",
+   "proxy bypass"
+  ],
+  "slow query": [
+   "add index",
+   "bigger instance",
+   "query cache",
+   "rewrite join"
+  ],
+  "schema migration": [
+   "alter in place",
+   "expand and contract",
+   "dump and restore",
+   "shadow table"
+  ]
+ }
+}

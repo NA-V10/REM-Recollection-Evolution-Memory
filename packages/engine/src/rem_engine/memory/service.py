@@ -1,11 +1,11 @@
 """The only module that mutates memories. Each change writes a version row and an audit row."""
 
 import uuid
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -44,6 +44,21 @@ class NewMemory(BaseModel):
     entities: list[str] = []
     observed_at: datetime | None = None
     expires_at: datetime | None = None
+
+
+class NewLink(BaseModel):
+    source_id: uuid.UUID
+    target_id: uuid.UUID
+    type: RelationType
+    weight: float = Field(1.0, ge=0, le=1)
+    basis: str
+    is_hypothesis: bool = False
+
+    @model_validator(mode="after")
+    def _distinct(self) -> "NewLink":
+        if self.source_id == self.target_id:
+            raise ValueError("a memory cannot be linked to itself")
+        return self
 
 
 class MemoryService:
@@ -166,32 +181,21 @@ class MemoryService:
             meta={**memory.meta, "restored_at": now.isoformat()},
         )
 
-    async def link(
-        self,
-        source_id: uuid.UUID,
-        target_id: uuid.UUID,
-        type_: RelationType,
-        *,
-        weight: float = 1.0,
-        basis: str,
-        is_hypothesis: bool = False,
-    ) -> None:
-        if source_id == target_id:
-            raise ValidationFailedError("A memory cannot be linked to itself")
+    async def link(self, links: Sequence[NewLink]) -> None:
+        """Create typed edges; an edge that exists gets the new weight and basis."""
+        if not links:
+            return
+        now = self.clock.now()
         statement = insert(MemoryRelationship).values(
-            id=uuid.uuid4(),
-            agent_id=self.agent.id,
-            source_id=source_id,
-            target_id=target_id,
-            type=type_,
-            weight=weight,
-            basis=basis,
-            is_hypothesis=is_hypothesis,
-            created_at=self.clock.now(),
+            [
+                {"id": uuid.uuid4(), "agent_id": self.agent.id, "created_at": now, **x.model_dump()}
+                for x in links
+            ]
         )
         await self.db.execute(
             statement.on_conflict_do_update(
-                index_elements=["source_id", "target_id", "type"], set_={"weight": weight, "basis": basis}
+                index_elements=["source_id", "target_id", "type"],
+                set_={"weight": statement.excluded.weight, "basis": statement.excluded.basis},
             )
         )
 

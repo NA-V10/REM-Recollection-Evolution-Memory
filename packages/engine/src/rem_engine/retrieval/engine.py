@@ -12,7 +12,6 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Select, and_, cast, func, or_, select, text, update
 from sqlalchemy.dialects.postgresql import TSQUERY
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import undefer
 
 from rem_engine.core.clock import Clock
 from rem_engine.core.config import RetrievalPolicy
@@ -102,8 +101,11 @@ class RetrievalEngine:
         ranked = self._rank(list(found.values()), policy, strategy)
         await self._attach_evidence(ranked)
         if policy.collapse_evidence:
-            ranked = _collapse(ranked)
-        items = _mmr(ranked, limit, policy.mmr_lambda) if policy.reranker == "mmr" else ranked[:limit]
+            ranked = _collapse(_lift(ranked))
+        items = ranked[:limit]
+        if policy.reranker == "mmr" and len(ranked) > 1:
+            pool = ranked[: max(20, 4 * limit)]
+            items = _mmr(pool, await self._vectors(pool), limit, policy.mmr_lambda)
         await self._attach_related(items)
         if record_access and items:
             await self.db.execute(
@@ -141,9 +143,9 @@ class RetrievalEngine:
         distance = Memory.embedding.cosine_distance(vector).label("distance")
         rows = await self.db.execute(
             self._filtered(
-                select(Memory, distance)
-                .options(undefer(Memory.embedding))
-                .where(Memory.embedding.is_not(None), Memory.embedding_model == self.embedder.name),
+                select(Memory, distance).where(
+                    Memory.embedding.is_not(None), Memory.embedding_model == self.embedder.name
+                ),
                 f,
             )
             .order_by(distance)
@@ -244,11 +246,7 @@ class RetrievalEngine:
             frontier = following
         missing = [i for i in reached if i not in found]
         if missing:
-            allowed = await self.db.scalars(
-                self._filtered(
-                    select(Memory).options(undefer(Memory.embedding)).where(Memory.id.in_(missing)), f
-                )
-            )
+            allowed = await self.db.scalars(self._filtered(select(Memory).where(Memory.id.in_(missing)), f))
             for memory in allowed:
                 found[memory.id] = Scored(memory)
         for memory_id, value in reached.items():
@@ -258,9 +256,7 @@ class RetrievalEngine:
     async def _load(self, ids: list[uuid.UUID], found: dict[uuid.UUID, Scored]) -> None:
         missing = [i for i in ids if i not in found]
         if missing:
-            for memory in await self.db.scalars(
-                select(Memory).options(undefer(Memory.embedding)).where(Memory.id.in_(missing))
-            ):
+            for memory in await self.db.scalars(select(Memory).where(Memory.id.in_(missing))):
                 found[memory.id] = Scored(memory)
 
     @staticmethod
@@ -297,6 +293,14 @@ class RetrievalEngine:
             kept, key=lambda s: (-round(s.score, 9), -s.memory.observed_at.timestamp(), s.memory.content)
         )
 
+    async def _vectors(self, items: list[Scored]) -> dict[uuid.UUID, list[float]]:
+        rows = await self.db.execute(
+            select(Memory.id, Memory.embedding).where(
+                Memory.id.in_([s.memory.id for s in items]), Memory.embedding_model == self.embedder.name
+            )
+        )
+        return {i: [float(x) for x in vector] for i, vector in rows if vector is not None}
+
     async def _attach_evidence(self, items: list[Scored]) -> None:
         by_id = {s.memory.id: s for s in items}
         rows = await self.db.execute(
@@ -326,6 +330,22 @@ class RetrievalEngine:
                     )
 
 
+def _lift(ranked: list[Scored]) -> list[Scored]:
+    """Rank derived knowledge at least as high as the episodes it was derived from.
+
+    A summary is longer than each episode behind it, so length normalisation would otherwise bury it.
+    """
+    best: dict[uuid.UUID, float] = {}
+    for s in ranked:
+        if s.memory.type is MemoryType.EPISODIC:
+            for experience_id in s.evidence:
+                best[experience_id] = max(best.get(experience_id, 0.0), s.score)
+    for s in ranked:
+        if s.memory.type is not MemoryType.EPISODIC and not (s.memory.conflicted or s.memory.is_hypothesis):
+            s.score = max([s.score, *(best.get(e, 0.0) for e in s.evidence)])
+    return sorted(ranked, key=lambda s: (-round(s.score, 9), s.memory.type is MemoryType.EPISODIC))
+
+
 def _collapse(ranked: list[Scored]) -> list[Scored]:
     """Drop an episode when knowledge derived from all of its evidence already ranks above it."""
     covered: set[uuid.UUID] = set()
@@ -334,19 +354,18 @@ def _collapse(ranked: list[Scored]) -> list[Scored]:
         if s.memory.type is MemoryType.EPISODIC:
             if s.evidence and covered.issuperset(s.evidence):
                 continue
-        elif not s.memory.conflicted:
+        elif not (s.memory.conflicted or s.memory.is_hypothesis):
             covered.update(s.evidence)
         kept.append(s)
     return kept
 
 
-def _mmr(ranked: list[Scored], limit: int, trade_off: float) -> list[Scored]:
+def _mmr(
+    ranked: list[Scored], vectors: dict[uuid.UUID, list[float]], limit: int, trade_off: float
+) -> list[Scored]:
     """Maximal marginal relevance: prefer results that add something new."""
     pool = list(ranked)
     chosen: list[Scored] = []
-    vectors = {
-        s.memory.id: [float(x) for x in s.memory.embedding] for s in pool if s.memory.embedding is not None
-    }
     overlap = dict.fromkeys((s.memory.id for s in pool), 0.0)
     while pool and len(chosen) < limit:
         best = max(pool, key=lambda s: trade_off * s.score - (1 - trade_off) * s.score * overlap[s.memory.id])

@@ -1,0 +1,2435 @@
+{
+ "dataset": "multi-session-v1",
+ "seed": 2,
+ "sessions": [
+  {
+   "id": "session-00",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Inventory port is 6543.",
+     "key": "port/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Reports region is us-west-2.",
+     "key": "region/reports"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the reports dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of identity is 120s.",
+     "key": "timeout/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through search logs while waiting for the certificate renewal discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Billing timeout is 90s.",
+     "key": "timeout/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Ledger database is sqlite.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of billing but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Billing port is 6543.",
+     "key": "port/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered gateway hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of billing is cassandra.",
+     "key": "database/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of gateway is bruno.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the owner of reports is farah.",
+     "key": "owner/reports"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of identity is 7001.",
+     "key": "port/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the search dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered reports hiring and the offsite.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "0-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "0-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "the checks rejected it"
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "90s",
+    "database/billing": "cassandra",
+    "port/billing": "6543",
+    "owner/gateway": "bruno",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "disable cache",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-01",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of inventory is 6543.",
+     "key": "port/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the region of reports is us-west-2.",
+     "key": "region/reports"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the identity demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the search demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the port of inventory but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered reports hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of billing is 90s.",
+     "key": "timeout/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Billing port is 6543.",
+     "key": "port/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the identity dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Reports owner is farah.",
+     "key": "owner/reports"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Gateway owner is bruno.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the timeout of identity is 120s.",
+     "key": "timeout/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the database of billing is cassandra.",
+     "key": "database/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of ledger is sqlite.",
+     "key": "database/ledger"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The port of identity is 7001.",
+     "key": "port/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the schema migration discussion.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "1-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "1-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "it timed out"
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "90s",
+    "database/billing": "cassandra",
+    "port/billing": "6543",
+    "owner/gateway": "bruno",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "disable cache",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-02",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of billing is cassandra.",
+     "key": "database/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the checkout demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of identity is 7001.",
+     "key": "port/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the billing demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the identity dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the flaky test discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of gateway is bruno.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of billing is 90s.",
+     "key": "timeout/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Inventory port is 6543.",
+     "key": "port/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered identity hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of billing is 6543.",
+     "key": "port/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through gateway logs while waiting for the schema migration discussion.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "2-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "2-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the checks rejected it"
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "90s",
+    "database/billing": "cassandra",
+    "port/billing": "6543",
+    "owner/gateway": "bruno",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "disable cache",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-03",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered checkout hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every owner convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Billing timeout is 90s.",
+     "key": "timeout/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every timeout convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the ledger demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the identity dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of gateway is bruno.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of checkout but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the database of billing is cassandra.",
+     "key": "database/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of billing is 6543.",
+     "key": "port/billing"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "3-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "3-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "3-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "owner/reports",
+       "attribute": "owner",
+       "service": "reports",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "3-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "port/billing",
+       "attribute": "port",
+       "service": "billing",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "3-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/identity",
+       "attribute": "port",
+       "service": "identity",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "3-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      },
+      {
+       "key": "port/billing",
+       "attribute": "port",
+       "service": "billing",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "90s",
+    "database/billing": "cassandra",
+    "port/billing": "6543",
+    "owner/gateway": "bruno",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "disable cache",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-04",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered identity hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Gateway owner is bruno.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of billing is 90s.",
+     "key": "timeout/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the timeout of search but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document identity timeout settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the database of billing is cassandra.",
+     "key": "database/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of billing is 6543.",
+     "key": "port/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The port of inventory is 4317.",
+     "key": "port/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of identity is 8088.",
+     "key": "port/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of inventory but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the timeout of checkout but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of checkout but nobody answered.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "4-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "4-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "4-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "4-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "port/billing",
+       "attribute": "port",
+       "service": "billing",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "4-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/inventory",
+       "attribute": "port",
+       "service": "inventory",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "4-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "database/billing",
+       "attribute": "database",
+       "service": "billing",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      },
+      {
+       "key": "region/reports",
+       "attribute": "region",
+       "service": "reports",
+       "candidates": [
+        "us-east-1",
+        "eu-west-1",
+        "ap-south-1",
+        "sa-east-1",
+        "us-west-2"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "90s",
+    "database/billing": "cassandra",
+    "port/billing": "6543",
+    "owner/gateway": "bruno",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "disable cache",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-05",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document identity database settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the timeout of billing is 90s.",
+     "key": "timeout/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document billing region settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered search hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Billing database is cassandra.",
+     "key": "database/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Gateway owner is bruno.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The port of billing is 6543.",
+     "key": "port/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the search demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through search logs while waiting for the certificate renewal discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the gateway dashboard and nothing looked unusual.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "5-proc-memory leak",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "memory leak",
+     "approaches": [
+      "restart nightly",
+      "heap snapshot",
+      "raise limits",
+      "disable cache"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "5-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "5-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "owner/reports",
+       "attribute": "owner",
+       "service": "reports",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "5-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "timeout/billing",
+       "attribute": "timeout",
+       "service": "billing",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "5-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/inventory",
+       "attribute": "port",
+       "service": "inventory",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "5-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "timeout/billing",
+       "attribute": "timeout",
+       "service": "billing",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      },
+      {
+       "key": "port/billing",
+       "attribute": "port",
+       "service": "billing",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "90s",
+    "database/billing": "cassandra",
+    "port/billing": "6543",
+    "owner/gateway": "bruno",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "disable cache",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-06",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Inventory port is 6543.",
+     "key": "port/inventory"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The owner of gateway is now emeka.",
+     "key": "owner/gateway"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The timeout of billing is now 45s.",
+     "key": "timeout/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered billing hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through reports logs while waiting for the memory leak discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every owner convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through search logs while waiting for the flaky test discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the gateway demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Note: the port of billing is 6543.",
+     "key": "port/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the gateway dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "Identity port is 7001.",
+     "key": "port/identity"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of billing is cassandra.",
+     "key": "database/billing"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "6-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "6-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "6-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "6-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "timeout/billing",
+       "attribute": "timeout",
+       "service": "billing",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "6-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/inventory",
+       "attribute": "port",
+       "service": "inventory",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "6-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "region/reports",
+       "attribute": "region",
+       "service": "reports",
+       "candidates": [
+        "us-east-1",
+        "eu-west-1",
+        "ap-south-1",
+        "sa-east-1",
+        "us-west-2"
+       ]
+      },
+      {
+       "key": "port/billing",
+       "attribute": "port",
+       "service": "billing",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "45s",
+    "database/billing": "cassandra",
+    "port/billing": "6543",
+    "owner/gateway": "emeka",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "disable cache",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-07",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document inventory owner settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the slow query discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the inventory dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the ledger dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the billing dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The port of billing is now 8088.",
+     "key": "port/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "tool",
+     "content": "The database of billing is now mysql.",
+     "key": "database/billing"
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every region convention.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "7-proc-memory leak",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "memory leak",
+     "approaches": [
+      "restart nightly",
+      "heap snapshot",
+      "raise limits",
+      "disable cache"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "7-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "7-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "7-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "database/billing",
+       "attribute": "database",
+       "service": "billing",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "7-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/inventory",
+       "attribute": "port",
+       "service": "inventory",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "7-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "timeout/billing",
+       "attribute": "timeout",
+       "service": "billing",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      },
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "45s",
+    "database/billing": "mysql",
+    "port/billing": "8088",
+    "owner/gateway": "emeka",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "restart nightly",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-08",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the reports demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document identity database settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the gateway dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the flaky test discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered checkout hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through identity logs while waiting for the certificate renewal discussion.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "8-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "8-proc-memory leak",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "memory leak",
+     "approaches": [
+      "restart nightly",
+      "heap snapshot",
+      "raise limits",
+      "disable cache"
+     ],
+     "why": "the checks rejected it"
+    },
+    {
+     "id": "8-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "8-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "owner/gateway",
+       "attribute": "owner",
+       "service": "gateway",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "8-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/identity",
+       "attribute": "port",
+       "service": "identity",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "8-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "timeout/identity",
+       "attribute": "timeout",
+       "service": "identity",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      },
+      {
+       "key": "timeout/billing",
+       "attribute": "timeout",
+       "service": "billing",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "45s",
+    "database/billing": "mysql",
+    "port/billing": "8088",
+    "owner/gateway": "emeka",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "restart nightly",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-09",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Updated the wiki page that lists every owner convention.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the flaky test discussion.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the database of identity but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the gateway dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered reports hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the inventory dashboard and nothing looked unusual.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "9-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "9-proc-schema migration",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "schema migration",
+     "approaches": [
+      "alter in place",
+      "expand and contract",
+      "dump and restore",
+      "shadow table"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "9-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "owner/reports",
+       "attribute": "owner",
+       "service": "reports",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "9-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "timeout/billing",
+       "attribute": "timeout",
+       "service": "billing",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "9-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/inventory",
+       "attribute": "port",
+       "service": "inventory",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "9-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "port/billing",
+       "attribute": "port",
+       "service": "billing",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      },
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "45s",
+    "database/billing": "mysql",
+    "port/billing": "8088",
+    "owner/gateway": "emeka",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "restart nightly",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-10",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the inventory demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Reviewed the identity dashboard and nothing looked unusual.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered ledger hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered identity hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "The weekly sync covered identity hiring and the offsite.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the timeout of checkout but nobody answered.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "10-proc-memory leak",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "memory leak",
+     "approaches": [
+      "restart nightly",
+      "heap snapshot",
+      "raise limits",
+      "disable cache"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "10-proc-certificate renewal",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "certificate renewal",
+     "approaches": [
+      "manual upload",
+      "acme client",
+      "extend expiry",
+      "proxy bypass"
+     ],
+     "why": "it timed out"
+    },
+    {
+     "id": "10-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "10-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "database/billing",
+       "attribute": "database",
+       "service": "billing",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "10-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/identity",
+       "attribute": "port",
+       "service": "identity",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "10-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "region/reports",
+       "attribute": "region",
+       "service": "reports",
+       "candidates": [
+        "us-east-1",
+        "eu-west-1",
+        "ap-south-1",
+        "sa-east-1",
+        "us-west-2"
+       ]
+      },
+      {
+       "key": "database/ledger",
+       "attribute": "database",
+       "service": "ledger",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "45s",
+    "database/billing": "mysql",
+    "port/billing": "8088",
+    "owner/gateway": "emeka",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "restart nightly",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  },
+  {
+   "id": "session-11",
+   "events": [
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the port of identity but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the region of billing but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Opened a ticket to document search port settings later.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Someone asked about the owner of search but nobody answered.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Lunch was late because the reports demo ran over.",
+     "key": null
+    },
+    {
+     "event_type": "observation",
+     "source": "agent",
+     "content": "Read through billing logs while waiting for the slow query discussion.",
+     "key": null
+    }
+   ],
+   "tasks": [
+    {
+     "id": "11-proc-memory leak",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "memory leak",
+     "approaches": [
+      "restart nightly",
+      "heap snapshot",
+      "raise limits",
+      "disable cache"
+     ],
+     "why": "the problem came back"
+    },
+    {
+     "id": "11-proc-flaky test",
+     "kind": "procedure",
+     "category": "procedure",
+     "questions": [],
+     "procedure": "flaky test",
+     "approaches": [
+      "rerun suite",
+      "isolate fixtures",
+      "increase timeout",
+      "mock clock"
+     ],
+     "why": "it caused downtime"
+    },
+    {
+     "id": "11-fact-persistent",
+     "kind": "fact",
+     "category": "persistent",
+     "questions": [
+      {
+       "key": "owner/reports",
+       "attribute": "owner",
+       "service": "reports",
+       "candidates": [
+        "alice",
+        "bruno",
+        "chen",
+        "divya",
+        "emeka",
+        "farah"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "11-fact-changing",
+     "kind": "fact",
+     "category": "changing",
+     "questions": [
+      {
+       "key": "timeout/billing",
+       "attribute": "timeout",
+       "service": "billing",
+       "candidates": [
+        "30s",
+        "45s",
+        "90s",
+        "120s",
+        "300s"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "11-fact-conflicting",
+     "kind": "fact",
+     "category": "conflicting",
+     "questions": [
+      {
+       "key": "port/identity",
+       "attribute": "port",
+       "service": "identity",
+       "candidates": [
+        "5432",
+        "6543",
+        "7001",
+        "8088",
+        "9200",
+        "4317"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    },
+    {
+     "id": "11-multi",
+     "kind": "multi",
+     "category": "multi",
+     "questions": [
+      {
+       "key": "database/billing",
+       "attribute": "database",
+       "service": "billing",
+       "candidates": [
+        "postgres",
+        "mysql",
+        "cassandra",
+        "mongodb",
+        "sqlite"
+       ]
+      },
+      {
+       "key": "region/reports",
+       "attribute": "region",
+       "service": "reports",
+       "candidates": [
+        "us-east-1",
+        "eu-west-1",
+        "ap-south-1",
+        "sa-east-1",
+        "us-west-2"
+       ]
+      }
+     ],
+     "procedure": null,
+     "approaches": [],
+     "why": ""
+    }
+   ],
+   "facts": {
+    "database/ledger": "sqlite",
+    "timeout/identity": "120s",
+    "owner/reports": "farah",
+    "region/reports": "us-west-2",
+    "timeout/billing": "45s",
+    "database/billing": "mysql",
+    "port/billing": "8088",
+    "owner/gateway": "emeka",
+    "port/inventory": "6543",
+    "port/identity": "7001"
+   },
+   "procedures": {
+    "memory leak": "restart nightly",
+    "flaky test": "mock clock",
+    "certificate renewal": "extend expiry",
+    "schema migration": "shadow table"
+   }
+  }
+ ],
+ "questions": {
+  "database/ledger": {
+   "key": "database/ledger",
+   "attribute": "database",
+   "service": "ledger",
+   "candidates": [
+    "postgres",
+    "mysql",
+    "cassandra",
+    "mongodb",
+    "sqlite"
+   ]
+  },
+  "timeout/identity": {
+   "key": "timeout/identity",
+   "attribute": "timeout",
+   "service": "identity",
+   "candidates": [
+    "30s",
+    "45s",
+    "90s",
+    "120s",
+    "300s"
+   ]
+  },
+  "owner/reports": {
+   "key": "owner/reports",
+   "attribute": "owner",
+   "service": "reports",
+   "candidates": [
+    "alice",
+    "bruno",
+    "chen",
+    "divya",
+    "emeka",
+    "farah"
+   ]
+  },
+  "region/reports": {
+   "key": "region/reports",
+   "attribute": "region",
+   "service": "reports",
+   "candidates": [
+    "us-east-1",
+    "eu-west-1",
+    "ap-south-1",
+    "sa-east-1",
+    "us-west-2"
+   ]
+  },
+  "timeout/billing": {
+   "key": "timeout/billing",
+   "attribute": "timeout",
+   "service": "billing",
+   "candidates": [
+    "30s",
+    "45s",
+    "90s",
+    "120s",
+    "300s"
+   ]
+  },
+  "database/billing": {
+   "key": "database/billing",
+   "attribute": "database",
+   "service": "billing",
+   "candidates": [
+    "postgres",
+    "mysql",
+    "cassandra",
+    "mongodb",
+    "sqlite"
+   ]
+  },
+  "port/billing": {
+   "key": "port/billing",
+   "attribute": "port",
+   "service": "billing",
+   "candidates": [
+    "5432",
+    "6543",
+    "7001",
+    "8088",
+    "9200",
+    "4317"
+   ]
+  },
+  "owner/gateway": {
+   "key": "owner/gateway",
+   "attribute": "owner",
+   "service": "gateway",
+   "candidates": [
+    "alice",
+    "bruno",
+    "chen",
+    "divya",
+    "emeka",
+    "farah"
+   ]
+  },
+  "port/inventory": {
+   "key": "port/inventory",
+   "attribute": "port",
+   "service": "inventory",
+   "candidates": [
+    "5432",
+    "6543",
+    "7001",
+    "8088",
+    "9200",
+    "4317"
+   ]
+  },
+  "port/identity": {
+   "key": "port/identity",
+   "attribute": "port",
+   "service": "identity",
+   "candidates": [
+    "5432",
+    "6543",
+    "7001",
+    "8088",
+    "9200",
+    "4317"
+   ]
+  }
+ },
+ "approaches": {
+  "memory leak": [
+   "restart nightly",
+   "heap snapshot",
+   "raise limits",
+   "disable cache"
+  ],
+  "flaky test": [
+   "rerun suite",
+   "isolate fixtures",
+   "increase timeout",
+   "mock clock"
+  ],
+  "certificate renewal": [
+   "manual upload",
+   "acme client",
+   "extend expiry",
+   "proxy bypass"
+  ],
+  "schema migration": [
+   "alter in place",
+   "expand and contract",
+   "dump and restore",
+   "shadow table"
+  ]
+ }
+}

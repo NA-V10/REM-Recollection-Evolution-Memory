@@ -5,7 +5,7 @@ from rem_engine.core.enums import ChangeType, EventType, EvidenceStance, MemoryT
 from rem_engine.core.errors import NotFoundError, ProtectedMemoryError, ValidationFailedError
 from rem_engine.core.models import AuditLog, ChangeProposal, MemoryRelationship, MemoryVersion
 from rem_engine.governance.proposals import decide_proposal
-from rem_engine.memory.service import MemoryService, NewMemory
+from rem_engine.memory.service import MemoryService, NewLink, NewMemory
 from rem_engine.retrieval.engine import RecallFilters
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -25,7 +25,9 @@ async def add(lab, content, type_=MemoryType.SEMANTIC, **fields):
 
 async def link(lab, a, b, type_=RelationType.RELATED_TO):
     async with lab.sessions.begin() as db:
-        await MemoryService(db, lab.clock, lab.agent, "test").link(a.id, b.id, type_, basis="test")
+        await MemoryService(db, lab.clock, lab.agent, "test").link(
+            [NewLink(source_id=a.id, target_id=b.id, type=type_, basis="test")]
+        )
 
 
 def contents(result):
@@ -165,6 +167,16 @@ async def test_collapse_drops_covered_episodes_but_never_hides_uncovered_ones(la
     full = contents(await lab.recall(query, collapse_evidence=False))
     assert len(full) == len(compact) + 1
     assert any("moon base" in c for c in compact)
+
+
+async def test_learned_procedure_outranks_its_own_episodes(lab):
+    for i, approach in enumerate(
+        ["alter in place", "dump and restore", "shadow table", "expand and contract"]
+    ):
+        await lab.attempt("schema migration", approach, approach.startswith("expand"), f"s{i}")
+    await lab.sleep()
+    result = await lab.recall("Which approach works for task 'schema migration'?")
+    assert result.items[0].memory.type == "procedural" and len(result.items) == 1
 
 
 async def test_links_record_provenance_and_mark_sequence_not_cause(lab):
