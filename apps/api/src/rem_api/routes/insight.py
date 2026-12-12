@@ -57,7 +57,11 @@ async def overview(db: Db, agent: AgentDep) -> OverviewOut:
         growth[when.date().isoformat()] = dict(totals)
     recent = await db.scalars(
         select(MemoryVersion)
-        .where(MemoryVersion.agent_id == agent.id, MemoryVersion.cycle_id.is_not(None))
+        .where(
+            MemoryVersion.agent_id == agent.id,
+            MemoryVersion.cycle_id.is_not(None),
+            MemoryVersion.change_type != ChangeType.ARCHIVED,  # clean-up, not learning
+        )
         .order_by(MemoryVersion.created_at.desc(), MemoryVersion.id)
         .limit(12)
     )
