@@ -159,6 +159,6 @@ class SleepReport(_Model):
         m = self.metrics
         return (
             f"Sleep {self.id}: {self.status} in {m['duration_ms'] / 1000:.1f}s. "
-            f"{m['experiences']} experiences → {m['created']} memories created, {m['updated']} updated, "
+            f"{m['experiences']} experiences, {m['created']} memories created, {m['updated']} updated, "
             f"{m['archived']} archived, {m['linked']} links."
         )

@@ -184,7 +184,7 @@ class SleepEngine:
             return applied
 
         await self._run_stage(ctx, lease, len(STAGES), "commit", stage)
-        log.info("sleep_cycle_completed", extra={"cycle_id": str(ctx.cycle_id), **report["metrics"]})
+        log.info("sleep_cycle_completed", extra={"cycle_id": str(ctx.cycle_id), "metrics": report["metrics"]})
         return report
 
     async def _apply(self, db: AsyncSession, ctx: CycleContext) -> dict[str, Any]:
